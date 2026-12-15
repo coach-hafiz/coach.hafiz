@@ -231,7 +231,59 @@
       line-height: 1;
       padding-top: 0.15rem;
     }
-    .plans { grid-template-columns: 1fr 1fr; }
+    .plans { grid-template-columns: 1fr; }
+    .banner {
+      background: var(--green-deep);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.7rem;
+      margin: 0.45rem 0 0.15rem;
+    }
+    .was {
+      color: var(--muted);
+      font-size: 1.15rem;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+    .now {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 2.15rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .length, .perweek { color: var(--muted); font-size: 0.95rem; }
+    .plan .btn { width: 100%; margin-top: 0.9rem; }
+    .std {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-size: 0.92rem;
+    }
+    .includes, .terms { color: var(--muted); }
+    .includes { margin-top: 1.15rem; }
+    .monthly {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem;
+    }
+    .terms { font-size: 0.92rem; margin: 1rem 0 0; padding-left: 1.1rem; }
+    .terms li { margin: 0.3rem 0; }
+    .callout {
+      background: var(--green-soft);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      margin: 1rem 0 0;
+    }
     .plan strong {
       display: block;
       font-family: Fraunces, Georgia, serif;
@@ -320,7 +372,8 @@
         gap: 3rem;
       }
       .cards { grid-template-columns: 1fr 1fr; }
-      .plans { grid-template-columns: repeat(3, 1fr); }
+      .plans { grid-template-columns: 1fr 1fr; }
+      .monthly { grid-template-columns: 1fr auto; align-items: center; }
       .cred-grid { grid-template-columns: 1fr 1fr; }
       .close { padding: 2.6rem 2.4rem; }
       .foot {
@@ -335,12 +388,12 @@
   <header class="bar">
     <div class="wrap bar-inner">
       <a class="brand" href="#top">Coach Ha.pace</a>
-      <a class="btn btn-small" href="mailto:coach.hafiz@gmail.com?subject=Start%20coaching">Start coaching</a>
+      <a class="btn btn-small" href="#plans">Choose a plan</a>
       <nav class="nav" aria-label="Page">
         <a href="#benefits">Benefits</a>
         <a href="#who">Who it's for</a>
         <a href="#how">How it works</a>
-        <a href="#plans">Plans</a>
+        <a href="#plans">Pricing</a>
         <a href="#credentials">Credentials</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -355,10 +408,10 @@
           <h1>A plan on your calendar. Paces from a time trial.</h1>
           <p class="lede">Coach Ha.pace coaches runners remotely. You get a structured, personalised plan on Final Surge. The first week is a time trial, so every pace starts from your current fitness.</p>
           <div class="actions">
-            <a class="btn" href="mailto:coach.hafiz@gmail.com?subject=Start%20coaching">Start coaching</a>
+            <a class="btn" href="#plans">Choose a plan</a>
             <a class="btn btn-ghost" href="https://www.instagram.com/coach.ha.pace/" target="_blank" rel="noopener noreferrer">Instagram @coach.ha.pace<span class="sr"> (opens in a new tab)</span></a>
           </div>
-          <p class="fine">The email opens with the subject “Start coaching”.</p>
+          <p class="fine">Questions? Email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
         </div>
         <figure class="week">
           <figcaption>How a week is labelled. This is not your plan.</figcaption>
@@ -394,7 +447,7 @@
           </article>
           <article class="card">
             <h3>Your watch sends the run back</h3>
-            <p>Connect Garmin, COROS, Polar, Suunto, or Apple Watch. Completed runs upload to the calendar for the coach to review and adjust.</p>
+            <p>Workouts sync to Garmin, COROS, Apple Watch, Suunto or Amazfit. Completed runs come back for the coach to review.</p>
           </article>
         </div>
       </div>
@@ -411,7 +464,7 @@
           </article>
           <article class="card">
             <h3>A race on the calendar</h3>
-            <p>Plans are written for 2.4 km, 800 m, 5 km, 10 km, the half marathon, and the marathon.</p>
+            <p>Plans cover 800 m, 2.4 km, 5 km, 10 km, the half marathon, and the marathon.</p>
           </article>
           <article class="card">
             <h3>Busy working adults</h3>
@@ -428,48 +481,41 @@
     <section id="how" aria-labelledby="how-title">
       <div class="wrap">
         <h2 id="how-title">How it works</h2>
-        <p class="intro">Final Surge is the training calendar. The athlete account is free, and it works on the web and in the iOS and Android app.</p>
+        <p class="intro">Choose a plan and pay. The Final Surge invite follows, then your watch, then the time-trial week. Questions can go to <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
         <ol class="steps">
           <li class="step">
             <span class="num">1</span>
             <div>
-              <h3>Get in touch</h3>
-              <p>Email to start coaching. Say which distance you are training for, and the coach replies from there.</p>
+              <h3>Choose a plan</h3>
+              <p>Pick the distance you are training for. Founding prices are listed below, with the standard price there if those spots are gone.</p>
             </div>
           </li>
           <li class="step">
             <span class="num">2</span>
             <div>
-              <h3>Join Final Surge</h3>
-              <p>You are invited to a free athlete account. Open it on the web or in the mobile app. This is where the plan, the calendar, and the messages live.</p>
+              <h3>Pay</h3>
+              <p>Checkout takes card, Apple Pay, Google Pay or PayNow. One payment covers the whole plan. Stripe emails your receipt.</p>
             </div>
           </li>
           <li class="step">
             <span class="num">3</span>
             <div>
-              <h3>Time-trial week</h3>
-              <p>The first week includes a time trial. Training paces are set from that effort, so the plan matches your current fitness.</p>
+              <h3>Final Surge invite within 24 hours</h3>
+              <p>A coaching invite arrives at the email you paid with. The athlete account is free, on the web and in the mobile app. Use that same email when you create it.</p>
             </div>
           </li>
           <li class="step">
             <span class="num">4</span>
             <div>
-              <h3>The plan appears on your calendar</h3>
-              <p>A structured plan shows up on your Final Surge calendar. Each workout has a target pace zone: Easy, Marathon, Threshold, Interval, or Repetition.</p>
+              <h3>Connect your watch</h3>
+              <p>Link Garmin, COROS, Apple Watch, Suunto or Amazfit. Planned workouts go to the watch, and completed runs come back to Final Surge.</p>
             </div>
           </li>
           <li class="step">
             <span class="num">5</span>
             <div>
-              <h3>Sync your watch</h3>
-              <p>Connect Garmin, COROS, Polar, Suunto, or Apple Watch. Completed runs upload to Final Surge. The coach reviews them and adjusts the plan.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="num">6</span>
-            <div>
-              <h3>Message on the workout</h3>
-              <p>Ask a question or leave a note in the comments on that workout. The conversation stays next to the session it is about.</p>
+              <h3>Time-trial week</h3>
+              <p>The first week is a few easy runs and one time trial. Training paces are set from that effort, and each workout uses a zone: Easy, Marathon, Threshold, Interval or Repetition.</p>
             </div>
           </li>
         </ol>
@@ -478,17 +524,90 @@
 
     <section id="plans" aria-labelledby="plans-title">
       <div class="wrap">
-        <h2 id="plans-title">Plans</h2>
-        <p class="intro">Every plan is remote, personalised, and delivered on Final Surge. Pick the distance you are training for.</p>
+        <h2 id="plans-title">Simple, upfront pricing</h2>
+        <p class="intro">One payment covers your whole plan: the time-trial week, personal training paces, every workout on your Final Surge calendar and synced to your watch, and coach feedback on every run.</p>
+        <p class="banner">Founding athlete price: first 5 athletes or until 31 Mar 2027.</p>
         <div class="plans">
-          <article class="plan"><strong>2.4 km</strong><p>A short, sharp goal, planned week by week.</p></article>
-          <article class="plan"><strong>800 m</strong><p>Middle-distance work, coached from the calendar.</p></article>
-          <article class="plan"><strong>5 km</strong><p>A first race distance, or a faster one.</p></article>
-          <article class="plan"><strong>10 km</strong><p>Steady build, with a pace zone on each run.</p></article>
-          <article class="plan"><strong>Half marathon</strong><p>21.1 km, structured across the weeks you have.</p></article>
-          <article class="plan"><strong>Marathon</strong><p>42.2 km, with the long work written into the calendar.</p></article>
+          <article class="plan">
+            <h3>800 m</h3>
+            <p class="length">25 weeks</p>
+            <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$549</s> <strong class="now"><span class="sr">Founding price </span>S$399</strong></p>
+            <p class="perweek">about S$16/week</p>
+            <p>Speed and speed endurance for a faster 800 m.</p>
+            <a class="btn" href="https://buy.stripe.com/aFabJ298vch32FmdvzfQI02">Start with this plan</a>
+            <a class="std" href="https://buy.stripe.com/aFa14o1G3gxjeo49fjfQI01">Standard price, S$549</a>
+          </article>
+          <article class="plan">
+            <h3>2.4 km</h3>
+            <p class="length">25 weeks</p>
+            <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$449</s> <strong class="now"><span class="sr">Founding price </span>S$329</strong></p>
+            <p class="perweek">about S$13/week</p>
+            <p>Built for IPPT and NAPFA. Run your best 2.4 km.</p>
+            <a class="btn" href="https://buy.stripe.com/9B628sbgD94R4Nu8bffQI04">Start with this plan</a>
+            <a class="std" href="https://buy.stripe.com/cNi28sacz0yleo40INfQI03">Standard price, S$449</a>
+          </article>
+          <article class="plan">
+            <h3>5 km</h3>
+            <p class="length">23 weeks</p>
+            <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$499</s> <strong class="now"><span class="sr">Founding price </span>S$369</strong></p>
+            <p class="perweek">about S$16/week</p>
+            <p>Base building, then sharpening for a 5 km PB.</p>
+            <a class="btn" href="https://buy.stripe.com/9B614ofwTa8V4Nu8bffQI06">Start with this plan</a>
+            <a class="std" href="https://buy.stripe.com/cNicN6bgD3KxcfW8bffQI05">Standard price, S$499</a>
+          </article>
+          <article class="plan">
+            <h3>10 km</h3>
+            <p class="length">23 weeks</p>
+            <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$499</s> <strong class="now"><span class="sr">Founding price </span>S$369</strong></p>
+            <p class="perweek">about S$16/week</p>
+            <p>Base building, then threshold work for your 10 km.</p>
+            <a class="btn" href="https://buy.stripe.com/9B600kesP3KxbbSajnfQI08">Start with this plan</a>
+            <a class="std" href="https://buy.stripe.com/aFa14o5Wjftf0xe0INfQI07">Standard price, S$499</a>
+          </article>
+          <article class="plan">
+            <h3>Half marathon</h3>
+            <p class="length">14 weeks</p>
+            <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$349</s> <strong class="now"><span class="sr">Founding price </span>S$259</strong></p>
+            <p class="perweek">about S$19/week</p>
+            <p>Focused block for a strong 21.1 km.</p>
+            <a class="btn" href="https://buy.stripe.com/9B66oIesPgxj5RygHLfQI0a">Start with this plan</a>
+            <a class="std" href="https://buy.stripe.com/8x28wQ3Ob6WJ7ZGdvzfQI09">Standard price, S$349</a>
+          </article>
+          <article class="plan">
+            <h3>Marathon — Novice</h3>
+            <p class="length">19 weeks</p>
+            <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$449</s> <strong class="now"><span class="sr">Founding price </span>S$329</strong></p>
+            <p class="perweek">about S$17/week</p>
+            <p>Your first 42.2 km, finished strong.</p>
+            <a class="btn" href="https://buy.stripe.com/aFa9AU0BZ6WJfs877bfQI0c">Start with this plan</a>
+            <a class="std" href="https://buy.stripe.com/fZueVe0BZgxj5Ry4Z3fQI0b">Standard price, S$449</a>
+          </article>
+          <article class="plan">
+            <h3>Marathon — Advanced (2Q)</h3>
+            <p class="length">19 weeks</p>
+            <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$479</s> <strong class="now"><span class="sr">Founding price </span>S$359</strong></p>
+            <p class="perweek">about S$19/week</p>
+            <p>Two quality sessions a week for a marathon PB.</p>
+            <a class="btn" href="https://buy.stripe.com/bJe14o4Sf3Kx93K0INfQI0e">Start with this plan</a>
+            <a class="std" href="https://buy.stripe.com/14A8wQdoLbcZ4NucrvfQI0d">Standard price, S$479</a>
+          </article>
         </div>
-        <p class="note">Contact for pricing. Coaching fees are separate from the free Final Surge athlete account.</p>
+        <p class="includes"><strong>Every plan includes:</strong> time-trial week · personal pace zones · full plan on your Final Surge calendar · workouts synced to Garmin, COROS, Apple Watch, Suunto or Amazfit · coach feedback on every workout · remote coaching from anywhere.</p>
+        <div class="monthly">
+          <div>
+            <h3>Monthly coaching: S$99/month</h3>
+            <p>Keep training with fresh blocks and the same feedback. Cancel any time.</p>
+          </div>
+          <a class="btn" href="https://buy.stripe.com/dRm9AUfwT6WJfs8crvfQI0f">Start monthly coaching</a>
+        </div>
+        <ul class="terms">
+          <li><strong>Pay once, upfront.</strong> Card, Apple Pay, Google Pay or PayNow at checkout.</li>
+          <li><strong>Monthly coaching after your plan:</strong> S$99 a month, cancel any time.</li>
+          <li><strong>One pause</strong> per plan for injury or NS commitments.</li>
+          <li><strong>Refunds:</strong> a full refund if you cancel before your plan is loaded onto your calendar. If you stop after the plan has started, you get a pro-rata refund for the unused full weeks.</li>
+          <li><strong>Founding athlete price:</strong> for the first 5 athletes or until 31 Mar 2027, whichever comes first.</li>
+          <li>Prices in Singapore dollars (SGD).</li>
+        </ul>
       </div>
     </section>
 
@@ -531,7 +650,7 @@
           </details>
           <details>
             <summary>What is Final Surge, and do I pay for it?</summary>
-            <p>Final Surge is the calendar the plan is written on. The athlete account is free, on the web and in the mobile app. Coaching is a separate fee. Contact for pricing.</p>
+            <p>Final Surge is the calendar the plan is written on. The athlete account is free, on the web and in the mobile app. Coaching prices are in the pricing section above.</p>
           </details>
           <details>
             <summary>How are my paces decided?</summary>
@@ -539,11 +658,11 @@
           </details>
           <details>
             <summary>Which watches sync?</summary>
-            <p>Completed runs can upload from Garmin, COROS, Polar, Suunto, and Apple Watch. You connect the account inside Final Surge.</p>
+            <p>Planned workouts can sync to Garmin, COROS, Apple Watch, Suunto or Amazfit, and completed runs come back. Polar sends completed runs back only, so the day’s workout stays in the Final Surge app.</p>
           </details>
           <details>
             <summary>Which distances can I train for?</summary>
-            <p>2.4 km, 800 m, 5 km, 10 km, half marathon (21.1 km), and marathon (42.2 km).</p>
+            <p>800 m, 2.4 km, 5 km, 10 km, half marathon (21.1 km), and marathon (42.2 km), including a novice marathon plan and an advanced marathon plan.</p>
           </details>
           <details>
             <summary>How do I reach the coach after I start?</summary>
@@ -557,11 +676,11 @@
       <div class="wrap">
         <div class="close">
           <p class="eyebrow" style="color:#b7d8cc">Start when you are ready</p>
-          <h2 id="start-title">Tell the coach what you are training for.</h2>
-          <p class="lede">One email is enough to begin. Say the distance, and whether you already use Garmin, COROS, Polar, Suunto, or Apple Watch.</p>
+          <h2 id="start-title">Choose a plan and pay.</h2>
+          <p class="lede">After checkout, the Final Surge invite arrives within 24 hours. Then you connect your watch and start the time-trial week.</p>
           <div class="actions">
-            <a class="btn" href="mailto:coach.hafiz@gmail.com?subject=Start%20coaching">Start coaching</a>
-            <a class="btn btn-ghost" href="https://www.instagram.com/coach.ha.pace/" target="_blank" rel="noopener noreferrer">Instagram @coach.ha.pace<span class="sr"> (opens in a new tab)</span></a>
+            <a class="btn" href="#plans">Choose a plan</a>
+            <a class="btn btn-ghost" href="mailto:coach.hafiz@gmail.com">Email a question</a>
           </div>
         </div>
       </div>
