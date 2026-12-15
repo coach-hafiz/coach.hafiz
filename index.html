@@ -3,331 +3,592 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Coach Ha.pace – Running Coach</title>
-  <meta name="description" content="Certified running coach based in Singapore. Over a decade of coaching experience. Running coaching is remote, structured, and personalised, delivered on Final Surge, with paces set from a time trial." />
+  <title>Coach Ha.pace – Remote Running Coach</title>
+  <meta name="description" content="Remote running coach in Singapore. Structured, personalised plans on Final Surge, with paces set from a time trial. Plans for 2.4 km through the marathon." />
   <link rel="canonical" href="https://coachhapace.com" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Coach Ha.pace" />
-  <meta property="og:title" content="Coach Ha.pace – Running Coach" />
-  <meta property="og:description" content="Certified running coach based in Singapore. Over a decade of coaching experience. Running coaching is remote, structured, and personalised, delivered on Final Surge, with paces set from a time trial." />
+  <meta property="og:title" content="Coach Ha.pace – Remote Running Coach" />
+  <meta property="og:description" content="Remote running coach in Singapore. Structured, personalised plans on Final Surge, with paces set from a time trial. Plans for 2.4 km through the marathon." />
   <meta property="og:url" content="https://coachhapace.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+  <meta name="theme-color" content="#14352c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f4efe6;
+      --paper-2: #ebe4d6;
+      --ink: #17241f;
+      --muted: #3a4a43;
+      --line: #d9d0c0;
+      --green: #0e5c48;
+      --green-deep: #14352c;
+      --green-soft: #e4f1eb;
+      --clay: #9a3e28;
+      --white: #fffcf7;
+      --shadow: 0 16px 40px rgba(20, 53, 44, 0.08);
+      --header: 4.5rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      font-family: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
       line-height: 1.6;
-      color: #222;
-      background-color: #fff;
+      color: var(--ink);
+      background: var(--paper);
     }
-    header {
-      background: #f4f4f4;
-      padding: 60px 20px 30px;
-      text-align: center;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
-    header h1 {
-      font-size: 28px;
-      margin: 0 0 10px;
+    a { color: var(--green); }
+    a:hover { color: var(--green-deep); }
+    :focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 3px;
     }
-    header p {
-      max-width: 700px;
-      margin: 0 auto;
-      font-size: 16px;
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      background: var(--white);
+      color: var(--ink);
+      padding: 0.6rem 0.9rem;
+      z-index: 20;
     }
-    nav {
-      background: #fff;
-      padding: 15px;
-      border-bottom: 1px solid #ddd;
-      text-align: center;
+    .skip:focus { top: 0.6rem; }
+    .wrap {
+      width: min(1080px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+    .bar {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 10;
+      background: rgba(244, 239, 230, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
     }
-    nav a {
-      margin: 0 12px;
-      color: #0077cc;
+    .bar-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "brand cta" "nav nav";
+      align-items: center;
+      column-gap: 1rem;
+    }
+    .brand { grid-area: brand; padding: 0.85rem 0; }
+    .bar .btn-small { grid-area: cta; }
+    .nav { grid-area: nav; }
+    .brand {
+      color: var(--ink);
       text-decoration: none;
-      font-weight: bold;
-      font-size: 14px;
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
     }
-    section {
-      max-width: 1000px;
-      margin: auto;
-      padding: 40px 20px;
-    }
-    h2 {
-      font-size: 22px;
-      margin-bottom: 15px;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 5px;
-    }
-    h3 {
-      font-size: 18px;
-      margin-top: 25px;
-    }
-    ul {
-      padding-left: 20px;
-      margin-top: 10px;
-    }
-    li { margin-bottom: 8px; }
-    .contact-buttons {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
+    .nav {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 999;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+      margin: 0;
+      padding: 0 0 0.9rem;
     }
-    .contact-buttons a {
-      width: 48px;
-      height: 48px;
-      display: flex;
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      color: white;
-      font-size: 22px;
+      min-height: 48px;
+      padding: 0.7rem 1.1rem;
+      background: var(--green-deep);
+      color: var(--white);
       text-decoration: none;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
-    .whatsapp { background: #25d366; }
-    .email { background: #ea4335; }
-    .instagram { background: #c13584; }
-    .threads { background: #000000; }
-    @media (max-width: 600px) {
-      header h1 { font-size: 22px; }
-      nav a { margin: 0 8px; font-size: 13px; }
-      /* Keep section text clear of the fixed contact buttons. */
-      section { padding-right: 76px; }
+    .btn:hover { background: var(--green); color: var(--white); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .btn-ghost:hover { background: var(--ink); color: var(--white); }
+    .btn-small { min-height: 42px; padding: 0.45rem 0.9rem; font-size: 0.95rem; }
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0;
+    }
+    h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    h3 { font-size: 1.25rem; }
+    p { margin: 0; }
+    .hero {
+      padding: 2.5rem 0 3rem;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+    }
+    .eyebrow {
+      margin: 0 0 0.8rem;
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+    .lede {
+      margin-top: 1rem;
+      max-width: 38rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .fine {
+      margin-top: 0.8rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .week {
+      margin: 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 1.1rem 1.1rem 1rem;
+    }
+    .week figcaption {
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .week ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+    }
+    .week li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.45rem 0.2rem;
+      border-top: 1px solid var(--line);
+    }
+    .week .day { color: var(--muted); min-width: 2.2rem; }
+    .zone {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .zone-easy { color: #1d6b45; }
+    .zone-marathon { color: #1d4e89; }
+    .zone-threshold { color: #8a5a12; }
+    .zone-interval { color: var(--clay); }
+    .zone-rep { color: #5b2a86; }
+    section { padding: 3.2rem 0; scroll-margin-top: 9.25rem; }
+    section h2 { margin-bottom: 0.7rem; }
+    .intro { max-width: 40rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .cards, .plans, .steps {
+      display: grid;
+      gap: 0.9rem;
+    }
+    .card, .plan, .step, .cred {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.1rem 1.15rem 1.15rem;
+    }
+    .card h3, .step h3 { margin-bottom: 0.35rem; }
+    .card p, .step p, .plan p { color: var(--muted); }
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.9rem;
+      align-items: start;
+    }
+    .num {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.6rem;
+      color: var(--green);
+      line-height: 1;
+      padding-top: 0.15rem;
+    }
+    .plans { grid-template-columns: 1fr 1fr; }
+    .plan strong {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.2rem;
+    }
+    .note {
+      margin-top: 1rem;
+      color: var(--muted);
+    }
+    .cred-grid {
+      display: grid;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .cred strong { display: block; margin-bottom: 0.25rem; }
+    .cert-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+    .cert-list li { margin: 0.35rem 0; }
+    .faq { display: grid; gap: 0.6rem; }
+    details {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+    details p { margin-top: 0.6rem; color: var(--muted); }
+    .close {
+      background: var(--green-deep);
+      color: #f4efe6;
+      border-radius: 22px;
+      padding: 2rem 1.3rem;
+    }
+    .close h2, .close p { color: inherit; }
+    .close .lede { color: #d5e6df; }
+    .close .btn { background: var(--white); color: var(--green-deep); }
+    .close .btn:hover { background: var(--green-soft); }
+    .close .btn-ghost {
+      color: var(--white);
+      border-color: #d5e6df;
+    }
+    .close .btn-ghost:hover { background: var(--white); color: var(--green-deep); }
+    footer {
+      padding: 2rem 0 2.6rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--ink); }
+    .foot {
+      display: grid;
+      gap: 1rem;
+    }
+    .foot ul { list-style: none; margin: 0; padding: 0; }
+    .foot li { margin: 0.25rem 0; }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+    @media (min-width: 880px) {
+      .nav { padding-bottom: 0; }
+      .bar-inner {
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas: "brand nav cta";
+        min-height: var(--header);
+      }
+      .brand { padding: 0; }
+      .nav { padding: 0; justify-content: end; }
+      .hero { padding: 4.5rem 0 4rem; }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 3rem;
+      }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .plans { grid-template-columns: repeat(3, 1fr); }
+      .cred-grid { grid-template-columns: 1fr 1fr; }
+      .close { padding: 2.6rem 2.4rem; }
+      .foot {
+        grid-template-columns: 1.4fr 1fr 1fr;
+        align-items: start;
+      }
     }
   </style>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#top">Coach Ha.pace</a>
+      <a class="btn btn-small" href="mailto:coach.hafiz@gmail.com?subject=Start%20coaching">Start coaching</a>
+      <nav class="nav" aria-label="Page">
+        <a href="#benefits">Benefits</a>
+        <a href="#who">Who it's for</a>
+        <a href="#how">How it works</a>
+        <a href="#plans">Plans</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <h1>Coach Ha.pace</h1>
-  <p>Certified running coach based in Singapore. Over a decade of coaching experience. Running coaching is remote, structured, and personalised, delivered on Final Surge, with paces set from a time trial.</p>
-</header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Remote running coach · Singapore</p>
+          <h1>A plan on your calendar. Paces from a time trial.</h1>
+          <p class="lede">Coach Ha.pace coaches runners remotely. You get a structured, personalised plan on Final Surge. The first week is a time trial, so every pace starts from your current fitness.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:coach.hafiz@gmail.com?subject=Start%20coaching">Start coaching</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/coach.ha.pace/" target="_blank" rel="noopener noreferrer">Instagram @coach.ha.pace<span class="sr"> (opens in a new tab)</span></a>
+          </div>
+          <p class="fine">The email opens with the subject “Start coaching”.</p>
+        </div>
+        <figure class="week">
+          <figcaption>How a week is labelled. This is not your plan.</figcaption>
+          <ol>
+            <li><span class="day">Mon</span> <span class="zone zone-easy">Easy</span></li>
+            <li><span class="day">Tue</span> <span class="zone zone-interval">Interval</span></li>
+            <li><span class="day">Wed</span> <span class="zone zone-easy">Easy</span></li>
+            <li><span class="day">Thu</span> <span class="zone zone-threshold">Threshold</span></li>
+            <li><span class="day">Fri</span> <span class="zone zone-easy">Easy</span></li>
+            <li><span class="day">Sat</span> <span class="zone zone-rep">Repetition</span></li>
+            <li><span class="day">Sun</span> <span class="zone zone-marathon">Marathon</span></li>
+          </ol>
+        </figure>
+      </div>
+    </div>
 
-<nav>
-  <a href="#services">Services</a>
-  <a href="#certifications">Certifications</a>
-  <a href="#experience">Experience</a>
-  <a href="#achievements">Achievements</a>
-  <a href="#contact">Contact</a>
-</nav>
+    <section id="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <h2 id="benefits-title">What you get</h2>
+        <p class="intro">Coaching is the plan, the paces, and a review of the runs you actually do. You train on your own. The coach does not run the session with you.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Paces from where you are</h3>
+            <p>Week one is a time trial. Training paces are set from that result, then revisited as completed runs come in.</p>
+          </article>
+          <article class="card">
+            <h3>The week, already written</h3>
+            <p>A structured plan sits on your Final Surge calendar, on the web and in the mobile app, so you can see the next run before you start.</p>
+          </article>
+          <article class="card">
+            <h3>A pace zone on each workout</h3>
+            <p>Every workout names a target zone: Easy, Marathon, Threshold, Interval, or Repetition.</p>
+          </article>
+          <article class="card">
+            <h3>Your watch sends the run back</h3>
+            <p>Connect Garmin, COROS, Polar, Suunto, or Apple Watch. Completed runs upload to the calendar for the coach to review and adjust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="services">
-  <h2>Services</h2>
-  <ul>
-    <li>Face-to-face sprints coaching (100m, 200m, 400m, 4x100m relay)</li>
-    <li>Online distance running coaching (800m, 1500m, 3000m, 5000m, 10000m, half marathon, marathon)</li>
-    <li>Distance running training plan available for purchase (no coaching, for disciplined runners who do not require additional motivation)</li>
-  </ul>
-</section>
+    <section id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <h2 id="who-title">Who it's for</h2>
+        <p class="intro">Remote coaching for runners in and around Singapore who want the week planned, from a first structured block through the marathon.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>New to a plan</h3>
+            <p>You can already run, and you want someone to decide the next workout instead of guessing.</p>
+          </article>
+          <article class="card">
+            <h3>A race on the calendar</h3>
+            <p>Plans are written for 2.4 km, 800 m, 5 km, 10 km, the half marathon, and the marathon.</p>
+          </article>
+          <article class="card">
+            <h3>Busy working adults</h3>
+            <p>The plan lives on your phone. You fit the runs around work, and you message the coach on the workout itself.</p>
+          </article>
+          <article class="card">
+            <h3>You train where you are</h3>
+            <p>There is no meeting point. You run on your own route, and the completed workout is what the coach sees.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="certifications">
-  <h2>Certifications</h2>
-  <ul>
-    <li>BSc. Exercise & Sports Science (Edith Cowan University)</li>
-    <li>Diploma in Sport & Wellness Management (Nanyang Polytechnic)</li>
-    <li>IAAF Level II Sprints & Hurdles (World Athletics)</li>
-    <li>IAAF CECS Level I Youth Coach (World Athletics)</li>
-    <li>Fundamentals of Coaching Track and Field Certificate (USATF & NFHS)</li>
-    <li>National Coaching Accreditation Programme Integrated Level One [Track & Field] (Sport Singapore)</li>
-    <li>NCAP Theory Level 1 Certificate (Sport Singapore)</li>
-    <li>Youth Sports Coaches Training Programme (Sport Singapore)</li>
-    <li>Basic Exercise Course (Sport Singapore)</li>
-    <li>Social & Emotional Learning (SEL) & Pedagogical Skills Training (CCAB/MOE)</li>
-    <li>Risk Assessment Management Level 2 (Sport Singapore)</li>
-  </ul>
-</section>
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <p class="intro">Final Surge is the training calendar. The athlete account is free, and it works on the web and in the iOS and Android app.</p>
+        <ol class="steps">
+          <li class="step">
+            <span class="num">1</span>
+            <div>
+              <h3>Get in touch</h3>
+              <p>Email to start coaching. Say which distance you are training for, and the coach replies from there.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">2</span>
+            <div>
+              <h3>Join Final Surge</h3>
+              <p>You are invited to a free athlete account. Open it on the web or in the mobile app. This is where the plan, the calendar, and the messages live.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">3</span>
+            <div>
+              <h3>Time-trial week</h3>
+              <p>The first week includes a time trial. Training paces are set from that effort, so the plan matches your current fitness.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">4</span>
+            <div>
+              <h3>The plan appears on your calendar</h3>
+              <p>A structured plan shows up on your Final Surge calendar. Each workout has a target pace zone: Easy, Marathon, Threshold, Interval, or Repetition.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">5</span>
+            <div>
+              <h3>Sync your watch</h3>
+              <p>Connect Garmin, COROS, Polar, Suunto, or Apple Watch. Completed runs upload to Final Surge. The coach reviews them and adjusts the plan.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">6</span>
+            <div>
+              <h3>Message on the workout</h3>
+              <p>Ask a question or leave a note in the comments on that workout. The conversation stays next to the session it is about.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-<section id="experience">
-  <h2>Experience</h2>
-  <ul>
-    <li>2011-2025 Flash Athletics Club</li>
-    <li>2020-2024 Para Athletics Singapore</li>
-    <li>2017-2022 ITE College East</li>
-    <li>2019-2019 Temasek Primary School</li>
-    <li>2018-2019 Anglo-Chinese School (Primary)</li>
-    <li>2017-2018 Raffles Girls' School</li>
-    <li>2017-2018 Admiralty Secondary School</li>
-    <li>2014-2015 ITE College Central</li>
-    <li>2012-2014 Junyuan Secondary School</li>
-    <li>2011-2012 Tampines Junior College</li>
-    <li>2010-2013 Macpherson Primary School</li>
-    <li>2010-2012 Jurong West Primary School</li>
-  </ul>
-</section>
+    <section id="plans" aria-labelledby="plans-title">
+      <div class="wrap">
+        <h2 id="plans-title">Plans</h2>
+        <p class="intro">Every plan is remote, personalised, and delivered on Final Surge. Pick the distance you are training for.</p>
+        <div class="plans">
+          <article class="plan"><strong>2.4 km</strong><p>A short, sharp goal, planned week by week.</p></article>
+          <article class="plan"><strong>800 m</strong><p>Middle-distance work, coached from the calendar.</p></article>
+          <article class="plan"><strong>5 km</strong><p>A first race distance, or a faster one.</p></article>
+          <article class="plan"><strong>10 km</strong><p>Steady build, with a pace zone on each run.</p></article>
+          <article class="plan"><strong>Half marathon</strong><p>21.1 km, structured across the weeks you have.</p></article>
+          <article class="plan"><strong>Marathon</strong><p>42.2 km, with the long work written into the calendar.</p></article>
+        </div>
+        <p class="note">Contact for pricing. Coaching fees are separate from the free Final Surge athlete account.</p>
+      </div>
+    </section>
 
-<section id="achievements">
-  <h2>Achievements</h2>
+    <section id="credentials" aria-labelledby="credentials-title">
+      <div class="wrap">
+        <h2 id="credentials-title">Credentials</h2>
+        <p class="intro">Coach Ha.pace is based in Singapore. Coaching since 2010.</p>
+        <div class="cred-grid">
+          <article class="cred">
+            <strong>BSc Exercise &amp; Sports Science</strong>
+            <p>Edith Cowan University.</p>
+          </article>
+          <article class="cred">
+            <strong>World Athletics Level II Coach</strong>
+            <p>Level II coaching qualification.</p>
+          </article>
+        </div>
+        <h3>Also held</h3>
+        <ul class="cert-list">
+          <li>Diploma in Sport &amp; Wellness Management (Nanyang Polytechnic)</li>
+          <li>IAAF CECS Level I Youth Coach (World Athletics)</li>
+          <li>Fundamentals of Coaching Track and Field Certificate (USATF &amp; NFHS)</li>
+          <li>National Coaching Accreditation Programme Integrated Level One [Track &amp; Field] (Sport Singapore)</li>
+          <li>NCAP Theory Level 1 Certificate (Sport Singapore)</li>
+          <li>Youth Sports Coaches Training Programme (Sport Singapore)</li>
+          <li>Basic Exercise Course (Sport Singapore)</li>
+          <li>Social &amp; Emotional Learning (SEL) &amp; Pedagogical Skills Training (CCAB/MOE)</li>
+          <li>Risk Assessment Management Level 2 (Sport Singapore)</li>
+        </ul>
+      </div>
+    </section>
 
-  <h3>Track and Field Coaching</h3>
-  <ul>
-<li>24th ITESC Track Meet 2019</li>
-ITE College East: Girls 100m Dash 3rd, Girls 200m Dash 2nd, Girls 400m Dash Champion, Girls
-800m Champion, Girls 4x100m Relay 2nd, Boys 4x100m Relay 2nd, Girls 4x400m Relay 3rd, Boys
-4x400m Relay 2nd, Girls Division 1st Runner Up, Boys Division 2nd Runner Up
-<br>Erza Irdina: Girls 100m Dash Champion, Girls 200m Dash Champion
-<br>
-<br>
-<li>POL-ITE Track and Field Championships 2018</li>
-Seri Nur ‘Ain: Women 100 Meter Dash Open 9th
-<br>Harith Kamsani: Men 100 Meter Dash Open 9th, Men 200 Meter Dash Open 13th
-<br>ITE: Men 4×100 Meter Relay Open 5th, Women 4×100 Meter Relay Open 4th
-<br>Saiful Anuar: Men 200 Meter Dash Open 5th, Men 400 Meter Dash Open Runner Up
-<br>
-<br>
-<li>23rd ITESC Track Meet 2018</li>
-Overall College Champions, Overall Boys’ Champion
-<br>
-<br>
-<li>Singapore National Games 2018 (Athletics)</li>
-Mohamad Adli: Men U20 400m Dash 6th
-<br>
-<br>
-<li>44th Singapore U18 & U20 Athletics Championships 2018</li>
-Seri Nur‘ Ain: Girls 200 Meter Dash U20 8th
-<br>
-<br>
-<li>POL-ITE Track and Field Championships 2017</li>
-Seri Nur ‘Ain: Women 100 Meter Dash Open 8th
-<br>Harith Kamsani: Men 200 Meter Dash Open 7th
-<br>
-<br>
-<li>22nd ITESC Track Meet 2017</li>
-ITE College East: 100m Boys 2nd, 200m Boys 3rd, 4x100m Boys Silver, 4x100m Boys Bronze,
-100m Girls 1st, 200m Girls 2nd, 4x100m Girls 2nd, 4x400m Girls 2nd
-<br>Saiful Anuar: 800m Boys 1st, 400m Boys 3rd
-<br>Rachel Ng: 3000m Girls 6th, 1500m Girls 5th
-<br>
-<br>
-<li>GetActive! Singapore 2017 (Athletics)</li>
-Faris Rashid: Men 400 Meter Dash U19 2nd
-<br>
-<br>
-<li>POL-ITE Track and Field Championships 2016</li>
-Saiful Anuar: Men 800m Run Open 6th
-<br>
-<br>
-<li>Singapore National Games 2016 (Athletics)</li>
-Saiful Anuar: Men U20 400m Dash 2nd
-<br>Saiful Anuar: Men U20 800m Dash 3rd
-<br>
-<br>
-<li>42nd Singapore U18 & U20 Athletics Championships 2016</li>
-Faris Rashid: Boys 400m Dash Under 18 Champion
-<br>Faris Rashid: Boys 200m Dash Under 18 Champion (New Championship Record)
-<br>
-<br>
-<li>AKIRA / SWIFT 63rd Annual Track and Field Championships 2016</li>
-Faris Rashid: Boys 400m Dash Under 20 Champion
-<br>Faris Rashid: Boys 100m Dash Under 20 Champion
-<br>
-<br>
-<li>56th National Inter School Track & Field Championships 2015</li>
-Faris Rashid: 2nd B-Boys 400m, 4th B-Boys 200m
-<br>
-<li>41st Singapore Youth & Junior Athletics Championships 2015</li>
-Faris Rashid: Boys 400m Dash Youth 3rd
-<br>
-<br>
-<li>AKIRA / SWIFT 62nd Annual Track and Field Championships 2015</li>
-Faris Rashid: Boys 400m Dash Under 17 Champion
-<br>
-<br>
-<li>POL-ITE Track and Field Championships 2014</li>
-ITE: Men 4x100m Relay 3rd, Women 400m Dash 7th
-<br>
-<br>
-<li>22nd ITESC Track and Field Meet 2014</li>
-ITE College Central: 4x400m Girls Champion, 4x400m Boys 3rd, 200m Girls Champion and 3rd,
-200m Boys 3rd, 100m Girls Champion and 3rd, 400m Girls Champion and 3rd, 400m Boys
-Champion, 4x100m Girls Champion and 3rd, 4x100m Boys 2nd. Boys Overall Champion, Girls
-Overall Champion, Overall College Champion
-<br>
-<br>
-<li>55th National Inter School Track & Field Championships 2014</li>
-<br>Junyuan Secondary School: B-Boys 4x100m 8th, B-Girls 100m 8th
-<br>
-<br>
-<li>Nanyang Polytechnic Track & Field Invitational Meet 2014</li>
-Junyuan Secondary School: Boys 4x100m 2nd, Girls 100m Champion
-<br>
-<br>
-<li>54th National Inter-Primary School Track & Field Championships 2013</li>
-Macpherson Primary School: A-Boys Long Jump 3rd, A-Girls Shot Put 4th, A-Boys 200m 4th and
-7th, A-Girls 200m 5th, C-Girls 200m 8th, C-Girls 100m 9th, A-Boys 4x300m 5th, D-Boys 4x100m 9th
-<br>
-<br>
-<li>54th National Inter School Track & Field Championships 2013</li>
-Junyuan Secondary School: C-Boys 200m 6th
-<br>
-<br>
-<li>Run for LIFE 2013</li>
-500m Kids Dash 11-12 year old girls: 3rd
-<br>
-<br>
-<li>53rd National Inter School Track & Field Championships 2012</li>
-Tampines Junior College: 3rd for A-Boys Shot Put. 11th for A-Boys 400m. 11th for A-Girls 400m.
-11th for A-Boys 4x100m. 9th for A-Boys 4x400m.
-<br>
-<br>
-<li>53rd National Inter-Primary School Track & Field Championships 2012</li>
-Macpherson Primary School: A Division Boys 200m 3rd. A-Boys 100m 3rd. A-Boys 4x100m
-Champion. B-Boys 1500m 10th. C-Girls Long Jump 6th. D-Girls 200m 11th. D-Girls 600m 9th
-<br>
-<br>
-<li>52nd National Inter-Primary School Track & Field Championships 2011</li>
-Jurong West Primary School: A-Boys Shot Put 4th
-<br>Macpherson Primary School: A-Boys 200m Champion. A-Boys 100m Champion. A-Boys 4x100m
-3rd
-<br>
-<br>
-<li>SAA Parks Festival Kids’ Run 2011</li>
-Macpherson Primary School 2nd (Team Event 11 year old category, 1000m)
-  </ul>
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is coaching remote?</summary>
+            <p>Yes. Everything is online. You run on your own. There is no arranged session to attend.</p>
+          </details>
+          <details>
+            <summary>What is Final Surge, and do I pay for it?</summary>
+            <p>Final Surge is the calendar the plan is written on. The athlete account is free, on the web and in the mobile app. Coaching is a separate fee. Contact for pricing.</p>
+          </details>
+          <details>
+            <summary>How are my paces decided?</summary>
+            <p>From a time trial in the first week. Later workouts can change after the coach reviews the runs that uploaded.</p>
+          </details>
+          <details>
+            <summary>Which watches sync?</summary>
+            <p>Completed runs can upload from Garmin, COROS, Polar, Suunto, and Apple Watch. You connect the account inside Final Surge.</p>
+          </details>
+          <details>
+            <summary>Which distances can I train for?</summary>
+            <p>2.4 km, 800 m, 5 km, 10 km, half marathon (21.1 km), and marathon (42.2 km).</p>
+          </details>
+          <details>
+            <summary>How do I reach the coach after I start?</summary>
+            <p>Leave a comment on the workout in Final Surge. You can also email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
-  <h3>Online Coaching</h3>
-  <ul>
-<li>Afiq Zaid</li>
-5km 25:22 (Feb 2024) → 23:45 (Sep 2024)
-<br>10 km 53:21 (Mar 2024) → 48:58 (Oct 2024)
-<br>Half Marathon 2:33:28 (Dec 2023) → 1:18:38 (May 2025)
-<br>
-<br>
-<li>Gregory Chia</li>
-2.4km 8:53 (Dec 2020) → 8:31 (Jul 2025)
-<br>5km 29:01 (Mar 2019) → 19:03 (May 2022)
-<br>10km 44:16 (Oct 2020) → 41:08 (Dec 2021)
-<br>Half Marathon 1:48:01 (Jun 2021) → 1:30:47 (Aug 2023)
-<br>
-<br>
-<li>Rusyaidi Haziq</li>
-5km 32:50 (Sep 2024) → 26:13 (Feb 2025)
-<br>10km 1:23:31 (Aug 2024) → 54:29 (Apr 2025)
-<br>Half Marathon 2:26:39 (Apr 2024) → 2:01:07 (May 2025)
-  </ul>
-</section>
+    <section aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="close">
+          <p class="eyebrow" style="color:#b7d8cc">Start when you are ready</p>
+          <h2 id="start-title">Tell the coach what you are training for.</h2>
+          <p class="lede">One email is enough to begin. Say the distance, and whether you already use Garmin, COROS, Polar, Suunto, or Apple Watch.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:coach.hafiz@gmail.com?subject=Start%20coaching">Start coaching</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/coach.ha.pace/" target="_blank" rel="noopener noreferrer">Instagram @coach.ha.pace<span class="sr"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <ul>
-    <li>Email: <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a></li>
-    <li>WhatsApp: <a href="https://wa.me/6597998766">+65 9799 8766</a></li>
-    <li>Instagram: <a href="https://www.instagram.com/coach.ha.pace/">@coach.ha.pace</a></li>
-    <li>Threads: <a href="https://www.threads.com/@coach.ha.pace">@coach.ha.pace</a></li>
-  </ul>
-</section>
-
-<div class="contact-buttons">
-  <a href="https://wa.me/6597998766" class="whatsapp" target="_blank" title="WhatsApp">📱</a>
-  <a href="mailto:coach.hafiz@gmail.com" class="email" target="_blank" title="Email">✉️</a>
-  <a href="https://www.instagram.com/coach.ha.pace/" class="instagram" target="_blank" title="Instagram">📷</a>
-  <a href="https://www.threads.com/@coach.ha.pace" class="threads" target="_blank" title="Threads">🧵</a>
-</div>
-
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <strong>Coach Ha.pace</strong>
+        <p>Remote running coach, based in Singapore.</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <ul>
+          <li><a href="mailto:coach.hafiz@gmail.com?subject=Start%20coaching">coach.hafiz@gmail.com</a></li>
+          <li><a href="https://wa.me/6597998766" target="_blank" rel="noopener noreferrer">WhatsApp +65 9799 8766<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Social</strong>
+        <ul>
+          <li><a href="https://www.instagram.com/coach.ha.pace/" target="_blank" rel="noopener noreferrer">Instagram @coach.ha.pace<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.threads.com/@coach.ha.pace" target="_blank" rel="noopener noreferrer">Threads @coach.ha.pace<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
