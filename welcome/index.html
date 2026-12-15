@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>You're in · Coach Ha.pace</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#14352c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4efe6;
+      --ink: #17241f;
+      --muted: #3a4a43;
+      --line: #d9d0c0;
+      --green: #0e5c48;
+      --green-deep: #14352c;
+      --green-soft: #e4f1eb;
+      --clay: #9a3e28;
+      --white: #fffcf7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    a { color: var(--green); }
+    :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+    .skip {
+      position: absolute; left: 1rem; top: -4rem;
+      background: var(--white); color: var(--ink); padding: 0.6rem 0.9rem; z-index: 20;
+    }
+    .skip:focus { top: 0.6rem; }
+    .wrap { width: min(760px, calc(100% - 2rem)); margin-inline: auto; }
+    .bar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(244, 239, 230, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar-inner {
+      width: min(1080px, calc(100% - 2rem));
+      margin-inline: auto;
+      min-height: 4.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      color: var(--ink); text-decoration: none;
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650; font-size: 1.25rem; letter-spacing: -0.02em;
+    }
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; margin: 0;
+    }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 2.4rem 0 0.7rem; }
+    h3 { font-size: 1.2rem; margin: 0 0 0.35rem; }
+    p { margin: 0; }
+    .lede { margin-top: 1rem; font-size: 1.15rem; color: var(--muted); }
+    .callout {
+      background: var(--green-soft);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      margin-top: 1.2rem;
+    }
+    .steps, .brands { display: grid; gap: 0.8rem; margin-top: 1rem; }
+    .step, .brand-card, details {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+    }
+    .step { display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; }
+    .num {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.5rem; color: var(--green); line-height: 1;
+    }
+    .step p, .brand-card p, details p, .step li, .brand-card li { color: var(--muted); }
+    .step ul, .brand-card ul { margin: 0.45rem 0 0; padding-left: 1.1rem; }
+    .step li, .brand-card li { margin: 0.3rem 0; }
+    details summary { cursor: pointer; font-weight: 700; }
+    details p { margin-top: 0.55rem; }
+    .faq { display: grid; gap: 0.6rem; }
+    footer { padding: 2rem 0 2.6rem; color: var(--muted); }
+    footer a { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="/">Coach Ha.pace</a>
+      <a href="mailto:coach.hafiz@gmail.com">Questions</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="eyebrow" style="margin:2rem 0 0.6rem;color:#0e5c48;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:0.82rem">Payment received</p>
+    <h1>You're in. Welcome to Coach Ha.pace!</h1>
+    <p class="lede" id="thanks">Thanks for signing up for <span id="plan-prefix"></span><strong id="plan-name">your plan</strong>. Your payment went through, and Stripe has emailed your receipt.</p>
+    <p class="lede">Here's what happens next, and what you need to do to get your workouts onto your watch.</p>
+    <p class="callout"><strong>One thing to remember:</strong> use the <strong>same email address you just paid with</strong> when you create your Final Surge account. That's the address your coaching invite goes to.</p>
+
+    <h2>What happens next</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="num">1</span>
+        <div>
+          <h3>Within 24 hours: your Final Surge invite arrives</h3>
+          <p>Hafiz sends a coaching invite from Final Surge to your checkout email. Can't find it? Check your spam or promotions folder.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">2</span>
+        <div>
+          <h3>Accept the invite and get the app (about 5 minutes)</h3>
+          <ul>
+            <li>Click the link in the invite email.</li>
+            <li>Create your <strong>free</strong> Final Surge athlete account with the same email address. If you already have an account, just log in.</li>
+            <li>Accept the coaching request. On the website, click the link in the blue bar and choose <strong>Accept Request</strong>. In the app, tap the notification and then tap <strong>Accept</strong>.</li>
+            <li>Download the Final Surge app: <a href="https://apps.apple.com/app/final-surge/id929796646">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.finalsurge.runtracker">Android</a></li>
+          </ul>
+          <p>To check it worked, go to <strong>Settings → Coaches</strong>. Hafiz should be listed with an <strong>Accepted</strong> label. Official guide: <a href="https://support.finalsurge.com/hc/en-us/articles/360051996673-Connecting-with-your-Coach">Connecting with your Coach</a>.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">3</span>
+        <div>
+          <h3>Connect your watch (about 5 minutes)</h3>
+          <p>In the Final Surge app, tap <strong>More (…)</strong> → <strong>Connected Apps</strong> and pick your watch brand. The steps for each brand are below. Once you're connected, your planned workouts go to your watch and your completed runs come back to Final Surge on their own.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">4</span>
+        <div>
+          <h3>Your start Monday: the time-trial week begins</h3>
+          <p>Your first week is on your calendar. It's a few easy runs and one time trial. Run the time trial as a hard, honest effort. It's how your training paces get set.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">5</span>
+        <div>
+          <h3>After the time trial: your paces are set</h3>
+          <p>Hafiz uses your time-trial result to set your personal training zones (easy, marathon, threshold, interval and repetition pace) in Final Surge. Every workout on your plan uses these zones, so your watch shows the right pace for each step.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">6</span>
+        <div>
+          <h3>Every workout: run it, then leave a note</h3>
+          <p>Run the workout from your watch. Your run syncs to Final Surge. Add a quick comment on the workout, such as how it felt or anything that hurt, and Hafiz replies right there. This is how your plan gets adjusted week by week.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Connect your watch</h2>
+    <p>All brands start the same way: open the Final Surge app → <strong>More (…)</strong> → <strong>Connected Apps</strong>.</p>
+    <div class="brands">
+      <article class="brand-card">
+        <h3>Garmin</h3>
+        <p>Tap <strong>Garmin Connect</strong> → <strong>Sync Accounts</strong> and log in to Garmin. Then turn on <strong>Auto-Sync</strong>, which sends your next 4 days of workouts to Garmin Connect every night. Your watch picks them up when it syncs with your phone, and you'll find them on the Garmin Connect calendar.</p>
+        <p>If workouts don't show up, open Garmin Connect on the web and check that Final Surge has the <strong>Training</strong> permission.</p>
+        <ul>
+          <li><a href="https://blog.finalsurge.com/now-sync-planned-structured-workouts-to-garmin-connect/">Sync planned structured workouts to Garmin Connect</a></li>
+          <li><a href="https://support.finalsurge.com/hc/en-us/articles/360050607053-Sync-Planned-Structured-Workouts-from-Final-Surge-to-your-Garmin-Connect-Calendar">Enable the Garmin "Training" permission</a></li>
+          <li><a href="https://support.finalsurge.com/hc/en-us/articles/360053782954-Final-Surge-to-Garmin-Connect-Calendar-Sync-Structured-Workouts-Not-Working">Garmin sync not working?</a></li>
+        </ul>
+        <p>The old Final Surge Connect IQ watch app has been retired. You don't need it, because the calendar sync above replaces it.</p>
+      </article>
+      <article class="brand-card">
+        <h3>COROS</h3>
+        <p>Tap <strong>COROS</strong> → <strong>Sync Accounts</strong>, log in to COROS, then turn on <strong>Auto-Sync</strong>. It sends your next 4 days of workouts every night.</p>
+        <p><a href="https://blog.finalsurge.com/sync-planned-structured-workouts-to-coros/">Sync planned structured workouts to COROS</a></p>
+      </article>
+      <article class="brand-card">
+        <h3>Apple Watch</h3>
+        <p>An iPhone is needed. Tap <strong>Apple Health + Watch</strong> and follow the prompts. Keep the <strong>Workouts</strong> permission on, and tap <strong>Yes, Enable Workout Push</strong>. Your next 7 days of workouts appear in the Workout app on your watch. Runs you record with the Apple Workout app sync back on their own. Runs recorded in other watch apps don't.</p>
+        <p><a href="https://blog.finalsurge.com/final-surge-x-apple-watch-integration-guide/">Final Surge x Apple Watch guide</a></p>
+      </article>
+      <article class="brand-card">
+        <h3>Suunto</h3>
+        <p>Tap <strong>Suunto</strong> → <strong>Sync Accounts</strong>, log in to Suunto, then turn on <strong>Auto-Sync</strong>. It sends your next 4 days of workouts every night.</p>
+        <p><a href="https://blog.finalsurge.com/sync-planned-structured-workouts-to-suunto/">Sync planned structured workouts to Suunto</a></p>
+      </article>
+      <article class="brand-card">
+        <h3>Polar</h3>
+        <p>Tap <strong>Polar Flow</strong> → <strong>Sync Accounts</strong> and accept Polar's permissions. Your <strong>completed runs</strong> sync to Final Surge on their own. Final Surge's Polar guide covers completed-run sync only. Planned workouts are not pushed to Polar watches, so check the day's workout in the Final Surge app before you head out.</p>
+        <p><a href="https://support.finalsurge.com/hc/en-us/articles/360052934433-Sync-Polar-Flow-to-Final-Surge">Sync Polar Flow to Final Surge</a></p>
+      </article>
+      <article class="brand-card">
+        <h3>Amazfit</h3>
+        <p>Final Surge connects through the Zepp app. It pushes planned workouts and syncs completed ones.</p>
+        <p><a href="https://blog.finalsurge.com/amazfit-x-final-surge-sync-is-here/">Amazfit x Final Surge sync</a></p>
+      </article>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>I don't have a GPS watch. Can I still do this?</summary>
+        <p>Yes. Each day's workout is in the Final Surge app with every step written out. Run with your phone, then log the run in Final Surge with your distance, time and how it felt, so Hafiz can review it. If you buy a watch later, connect it and carry on.</p>
+      </details>
+      <details>
+        <summary>I missed a workout. What should I do?</summary>
+        <p>Don't try to cram it in. Leave a comment on the missed day saying why (work, illness, NS, travel). Hafiz will tell you whether to skip it or move it. One missed run won't undo your training.</p>
+      </details>
+      <details>
+        <summary>Can I change my training days?</summary>
+        <p>Yes. By default, the hard sessions fall on Tuesday and Thursday and the long run on Sunday. If a different set of days suits your work or family schedule better, reply to your invite email or message Hafiz, and he'll set up your plan around it.</p>
+      </details>
+      <details>
+        <summary>My workouts aren't showing on my watch.</summary>
+        <p>Check that Auto-Sync is on under <strong>More (…) → Connected Apps</strong>. Garmin, COROS and Suunto only get the next few days of workouts, so a workout a week away won't be on your watch yet. That's normal. Garmin users should also check the <strong>Training</strong> permission in Garmin Connect (link above).</p>
+      </details>
+      <details>
+        <summary>How do I reach my coach?</summary>
+        <p>Comment on any workout in Final Surge for training questions. Hafiz sees every comment. For anything else, like billing or pausing, email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
+      </details>
+      <details>
+        <summary>I haven't received my invite after 24 hours.</summary>
+        <p>Check your spam folder first, then log in to Final Surge with your checkout email, because the invite also shows up as a notification there. Still nothing? Email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a> with the email address you paid with.</p>
+      </details>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><strong>Coach Ha.pace</strong> · Remote running coach, based in Singapore.</p>
+      <p><a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var names = {
+        "800m": "800 m Training Plan",
+        "2-4km": "2.4 km Training Plan",
+        "5km": "5 km Training Plan",
+        "10km": "10 km Training Plan",
+        "half-marathon": "Half Marathon Training Plan",
+        "marathon-novice": "Marathon Novice Training Plan",
+        "marathon-2q": "Marathon Advanced (2Q) Training Plan",
+        "monthly": "monthly coaching"
+      };
+      var plan = new URLSearchParams(window.location.search).get("plan");
+      var name = plan && names[plan];
+      document.getElementById("plan-prefix").textContent = name ? "the " : "";
+      document.getElementById("plan-name").textContent = name || "your plan";
+    })();
+  </script>
+</body>
+</html>
