@@ -4,27 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Coach Ha.pace – Remote Running Coach</title>
-  <meta name="description" content="Remote running coach in Singapore. Structured plans on Final Surge, paces from a time trial, and logged race improvements from athletes who agreed to share them." />
+  <meta name="description" content="Remote coach for distance runners in Singapore. Plans on Final Surge, and before-and-after times from 2.4 km to the marathon." />
   <link rel="canonical" href="https://coachhapace.com" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Coach Ha.pace" />
   <meta property="og:title" content="Coach Ha.pace – Remote Running Coach" />
-  <meta property="og:description" content="Remote running coach in Singapore. Structured plans on Final Surge, paces from a time trial, and logged race improvements from athletes who agreed to share them." />
+  <meta property="og:description" content="Remote coach for distance runners in Singapore. Plans on Final Surge, and before-and-after times from 2.4 km to the marathon." />
   <meta property="og:url" content="https://coachhapace.com" />
-  <meta name="theme-color" content="#1a120f" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f6f3ee;
-      --paper-2: #efe8df;
-      --ink: #1a120f;
-      --muted: #4a3f38;
-      --line: #e0d5c8;
-      --crimson: #c92b1e;
-      --crimson-deep: #8e1c14;
-      --white: #fffdfb;
+      --paper: #ffffff;
+      --paper-2: #ffffff;
+      --ink: #111111;
+      --muted: #333333;
+      --line: #e5e5e5;
+      --crimson: #d0121a;
+      --crimson-deep: #a50d14;
+      --white: #ffffff;
       --header: 4.6rem;
     }
     * { box-sizing: border-box; }
@@ -52,7 +52,7 @@
     .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
     .bar {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(246, 243, 238, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(8px);
     }
@@ -110,6 +110,7 @@
       letter-spacing: -0.03em;
       line-height: 1.08;
       margin: 0;
+      color: var(--crimson);
     }
     h1 { font-size: clamp(2.7rem, 8vw, 5.4rem); }
     h2 { font-size: clamp(2rem, 5vw, 3.3rem); }
@@ -161,17 +162,18 @@
       font-size: clamp(2rem, 6vw, 3.2rem);
       letter-spacing: -0.04em;
       line-height: 1;
+      color: var(--crimson);
     }
     .stat span { display: block; margin-top: 0.35rem; color: var(--muted); }
     .section { padding: 3.4rem 0; scroll-margin-top: 6.5rem; }
     .intro { max-width: 40rem; color: var(--muted); margin: 0.8rem 0 1.4rem; }
     .feature {
-      background: var(--ink);
-      color: var(--paper);
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--crimson);
       border-radius: 22px;
       padding: 1.4rem 1.2rem 1.5rem;
     }
-    .feature .eyebrow { color: #f0b2ab; }
     .pair {
       display: flex;
       flex-wrap: wrap;
@@ -182,10 +184,10 @@
       font-size: clamp(2.6rem, 8vw, 4.6rem);
       letter-spacing: -0.04em;
       line-height: 0.95;
+      color: var(--crimson);
     }
-    .delta { margin-top: 0.5rem; color: #ffb4a8; font-weight: 700; font-size: 1.15rem; }
-    .feature p.note, .card p { color: inherit; }
-    .feature .note { margin-top: 0.7rem; color: #eadfd4; max-width: 36rem; }
+    .delta { margin-top: 0.5rem; color: var(--crimson); font-weight: 700; font-size: 1.15rem; }
+    .feature .note { margin-top: 0.7rem; color: var(--ink); max-width: 40rem; }
     .spark { margin-top: 1rem; width: min(280px, 100%); height: auto; }
     .grid {
       display: grid;
@@ -200,12 +202,14 @@
     }
     .card .who { font-weight: 700; }
     .card .event { color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; }
+    .card .who { color: var(--crimson); }
     .card .times {
       margin-top: 0.45rem;
       font-family: Fraunces, Georgia, serif;
       font-size: 1.7rem;
       letter-spacing: -0.03em;
       line-height: 1.1;
+      color: var(--crimson);
     }
     .card .gain { margin-top: 0.25rem; color: var(--crimson); font-weight: 700; }
     .card .meta { margin-top: 0.35rem; color: var(--muted); font-size: 0.95rem; }
@@ -259,8 +263,8 @@
     }
     .step p { color: var(--muted); margin-top: 0.25rem; }
     .banner {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--crimson);
+      color: #fff;
       border-radius: 14px;
       padding: 0.9rem 1.1rem;
       margin: 0 0 1rem;
@@ -276,7 +280,7 @@
     .length, .perweek, .includes, .terms, .intro { color: var(--muted); }
     .price-row { display: flex; align-items: baseline; gap: 0.7rem; margin: 0.4rem 0 0.15rem; }
     .was { color: var(--muted); font-size: 1.15rem; text-decoration: line-through; text-decoration-thickness: 2px; }
-    .now { font-family: Fraunces, Georgia, serif; font-size: 2.1rem; letter-spacing: -0.03em; line-height: 1; }
+    .now { font-family: Fraunces, Georgia, serif; font-size: 2.1rem; letter-spacing: -0.03em; line-height: 1; color: var(--crimson); }
     .plan .btn { width: 100%; margin-top: 0.85rem; }
     .std { display: inline-block; margin-top: 0.5rem; font-size: 0.92rem; }
     .includes { margin-top: 1.1rem; }
@@ -296,16 +300,15 @@
     summary { cursor: pointer; font-weight: 700; }
     details p { margin-top: 0.55rem; color: var(--muted); }
     .close {
-      background: var(--ink);
-      color: var(--paper);
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--crimson);
       border-radius: 22px;
       padding: 1.8rem 1.2rem;
     }
-    .close h2, .close p { color: inherit; }
-    .close .lede { color: #eadfd4; }
-    .close .btn { background: var(--crimson); }
-    .close .btn-ghost { color: var(--paper); border-color: #eadfd4; }
-    .close .btn-ghost:hover { background: var(--paper); color: var(--ink); }
+    .close .lede { color: var(--ink); }
+    .close .btn-ghost { color: var(--ink); border-color: var(--ink); }
+    .close .btn-ghost:hover { background: var(--ink); color: #fff; }
     footer { padding: 2rem 0 2.6rem; color: var(--muted); }
     footer a { color: var(--ink); }
     .foot { display: grid; gap: 1rem; }
@@ -358,9 +361,9 @@
   <main id="main">
     <div class="hero">
       <div class="wrap">
-        <p class="eyebrow">Remote running coach · Singapore</p>
-        <h1>The clock moves. The plan is already written.</h1>
-        <p class="lede">Coach Ha.pace coaches runners remotely. Plans live on Final Surge. The first week is a time trial, so the paces start from current fitness. You do the running on your own.</p>
+        <p class="eyebrow">Remote distance coaching · Singapore</p>
+        <h1>Distance runners, coached remotely.</h1>
+        <p class="lede">Coach Ha.pace has coached since 2010. The running plans go out on Final Surge. You train where you are, and the times below are what four distance runners ran before that work and after it.</p>
         <p class="roller">Built for
           <span class="roller-window" aria-hidden="true">
             <span class="roller-track">
@@ -376,7 +379,7 @@
         </p>
         <p class="sr">Built for a faster 2.4 km, the 800 m, a 5 km, the 10 km, a half marathon, or a marathon.</p>
         <div class="actions">
-          <a class="btn" href="#results">See the logs</a>
+          <a class="btn" href="#results">See the results</a>
           <a class="btn btn-ghost" href="#plans">Choose a plan</a>
         </div>
         <p class="fine">Questions? Email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
@@ -386,116 +389,95 @@
     <div class="wrap">
       <section class="stats" aria-label="Facts">
         <p class="stat"><strong>2010</strong><span>Coaching since</span></p>
-        <p class="stat"><strong>11.85s</strong><span>100 m personal best</span></p>
-        <p class="stat"><strong>4</strong><span>Athletes featured here</span></p>
-        <p class="stat"><strong>2016</strong><span>National coach, IPC Grand Prix</span></p>
+        <p class="stat"><strong>4</strong><span>Distance runners featured</span></p>
+        <p class="stat"><strong>−25:43</strong><span>Largest time drop shown</span></p>
+        <p class="stat"><strong>2.4 km</strong><span>to the marathon, on this board</span></p>
       </section>
     </div>
 
     <section class="section" id="results" aria-labelledby="results-title">
       <div class="wrap">
-        <p class="eyebrow">From the training logs</p>
-        <h2 id="results-title">Times they agreed to share.</h2>
-        <p class="intro">Four athletes. Each pair is a logged result to a later logged result. Time trials are marked. Race names are used where the plan names the race. Nothing here is a promise about your own running.</p>
+        <p class="eyebrow">Remote coaching record</p>
+        <h2 id="results-title">Before, and after.</h2>
+        <p class="intro">Four distance runners. Each card is the first time and a later time, with the gain. A race name is included when the later time was a race.</p>
 
         <article class="feature">
           <p class="eyebrow">Featured</p>
-          <h3>Naufal Jamal · 2.4 km</h3>
+          <h3>Naufal Jamal</h3>
+          <p class="event">2.4 km</p>
           <p class="pair"><span>15:00</span><span aria-hidden="true">→</span><span>13:15</span></p>
+          <p class="note">15:00 on 7 Apr 2026. 13:15 on 21 Jul 2026.</p>
           <p class="delta">−1:45 · 11.7%</p>
-          <p class="note">Logged 2.4 km results, 7 Apr 2026 to 21 Jul 2026. The path was 15:00, then 13:52 on 11 May, 13:39 on 23 Jun, and 13:15 on 21 Jul. The log does not name a race.</p>
-          <svg class="spark" viewBox="0 0 120 40" role="img" aria-label="Naufal Jamal 2.4 km times falling from 15:00 to 13:15 across four attempts.">
-            <polyline fill="none" stroke="#ffb4a8" stroke-width="2.5" points="4,34 42,16 80,12 116,6" />
-            <circle cx="4" cy="34" r="2.4" fill="#ffb4a8" />
-            <circle cx="42" cy="16" r="2.4" fill="#ffb4a8" />
-            <circle cx="80" cy="12" r="2.4" fill="#ffb4a8" />
-            <circle cx="116" cy="6" r="2.4" fill="#fffdfb" />
-          </svg>
         </article>
 
         <div class="grid">
           <article class="card">
             <p class="who">Afiq Zaid</p>
-            <p class="event">2.4 km · IPPT</p>
+            <p class="event">2.4 km, IPPT</p>
             <p class="times">11:08 → 9:29</p>
+            <p class="meta">11:08 on 18 Jul 2023. 9:29 on 11 Aug 2026.</p>
             <p class="gain">−1:39 · 14.8%</p>
-            <p class="meta">18 Jul 2023 to 11 Aug 2026. The log reads 11:08, 10:27, 10:01, 9:29.</p>
-            <span class="tag">IPPT</span>
           </article>
           <article class="card">
             <p class="who">Gregory Chia</p>
             <p class="event">Half marathon</p>
             <p class="times">1:55:52 → 1:30:09</p>
+            <p class="meta">1:55:52 on 9 May 2021. 1:30:09 at the 2XU Half Marathon on 21 Apr 2024.</p>
             <p class="gain">−25:43 · 22.2%</p>
-            <p class="meta">Time trial on 9 May 2021, then the 2XU Half Marathon on 21 Apr 2024.</p>
-            <span class="tag">Time trial → race</span>
           </article>
           <article class="card">
             <p class="who">Gregory Chia</p>
             <p class="event">5 km</p>
             <p class="times">29:01 → 19:03</p>
+            <p class="meta">29:01 on 29 Mar 2019. 19:03 in a 5000 m race on 23 May 2022.</p>
             <p class="gain">−9:58 · 34.3%</p>
-            <p class="meta">29 Mar 2019 to a 5000 m race in the week of 23 May 2022.</p>
-            <span class="tag">Race</span>
           </article>
           <article class="card">
             <p class="who">Rusyaidi Haziq</p>
             <p class="event">Half marathon</p>
             <p class="times">2:26:39 → 2:01:07</p>
+            <p class="meta">2:26:39 on 21 Apr 2024. 2:01:07 at the Sabah Half Marathon on 11 May 2025.</p>
             <p class="gain">−25:32 · 17.4%</p>
-            <p class="meta">21 Apr 2024 to the Sabah Half Marathon on 11 May 2025.</p>
-            <span class="tag">Race</span>
           </article>
           <article class="card">
             <p class="who">Naufal Jamal</p>
             <p class="event">5 km</p>
             <p class="times">35:36 → 30:04</p>
+            <p class="meta">35:36 on 18 Nov 2024. 30:04 on 23 Nov 2026.</p>
             <p class="gain">−5:32 · 15.5%</p>
-            <p class="meta">18 Nov 2024 to a 5 km time trial on 23 Nov 2026.</p>
-            <span class="tag">Time trial</span>
           </article>
           <article class="card">
             <p class="who">Afiq Zaid</p>
             <p class="event">10 km</p>
             <p class="times">53:21 → 48:58</p>
+            <p class="meta">53:21 on 24 Mar 2024. 48:58 at the Garmin Run on 13 Oct 2024.</p>
             <p class="gain">−4:23 · 8.2%</p>
-            <p class="meta">24 Mar 2024 to the Garmin Run on 13 Oct 2024.</p>
-            <span class="tag">Race</span>
           </article>
           <article class="card">
             <p class="who">Rusyaidi Haziq</p>
             <p class="event">Marathon</p>
             <p class="times">4:51:47 → 4:38:18</p>
+            <p class="meta">4:51:47 at the Standard Chartered Marathon on 1 Dec 2024. 4:38:18 at the Sydney full marathon on 30 Aug 2026.</p>
             <p class="gain">−13:29 · 4.6%</p>
-            <p class="meta">Standard Chartered Marathon, 1 Dec 2024, to the Sydney full marathon, 30 Aug 2026.</p>
-            <span class="tag">Race</span>
           </article>
           <article class="card">
             <p class="who">Afiq Zaid</p>
             <p class="event">Half marathon</p>
             <p class="times">1:57:51 → 1:52:24</p>
+            <p class="meta">1:57:51 at the 2XU Half Marathon on 21 Apr 2024. 1:52:24 at the Sabah Half Marathon on 11 May 2025.</p>
             <p class="gain">−5:27 · 4.6%</p>
-            <p class="meta">2XU Half Marathon, 21 Apr 2024, to the Sabah Half Marathon, 11 May 2025.</p>
-            <span class="tag">Race</span>
           </article>
         </div>
-        <p class="fine" style="margin-top:1rem">Your next block can start the same way: a time trial, then a plan. <a href="#plans">See pricing</a>.</p>
+        <p class="fine" style="margin-top:1rem"><a href="#plans">See the distance plans</a>.</p>
       </div>
     </section>
 
     <section class="section" id="coach" aria-labelledby="coach-title">
       <div class="wrap">
         <p class="eyebrow">Coach Ha.pace</p>
-        <h2 id="coach-title">A sprinter who kept the stopwatch.</h2>
-        <p class="intro">No portrait. The record is the appointments, the meets, and the athletes' clocks.</p>
+        <h2 id="coach-title">A distance coach, working remotely.</h2>
+        <p class="intro">The current work is remote running plans on Final Surge. The appointments below are how the coaching record was built. He also competed at athletics meets for Nanyang Polytechnic and for Home Team Eastern Sector, Bedok Police Division, Marine Parade NPC and TRACOM.</p>
         <div class="timeline">
-          <article class="beat">
-            <time datetime="2006">2006</time>
-            <div>
-              <h3>Sprints</h3>
-              <p>Vice-captain of the Nanyang Polytechnic sprints team. 100 m personal best 11.85 seconds. Represented Home Team Eastern Sector, Bedok Police Division, Marine Parade NPC and TRACOM at athletics meets.</p>
-            </div>
-          </article>
           <article class="beat">
             <time datetime="2010">2010</time>
             <div>
@@ -506,32 +488,23 @@
           <article class="beat">
             <time datetime="2014">2014</time>
             <div>
-              <h3>College track</h3>
-              <p>Lecturer and track and field in-charge at ITE College Central, 2014–17. Overall college champion at ITESC 2014.</p>
-            </div>
-          </article>
-          <article class="beat">
-            <time datetime="2016">2016</time>
-            <div>
-              <h3>National coach</h3>
-              <p>National coach for the Singapore Disability Sports Council at the 2016 IPC Athletics Grand Prix in Italy. Under-18 champions coached the same year, including the boys' under-18 200 m championship record and the 400 m title.</p>
+              <h3>College coach</h3>
+              <p>Lecturer and track and field in-charge at ITE College Central, 2014–17. Overall college champion at ITESC 2014. In 2016 he was national coach for the Singapore Disability Sports Council at the IPC Athletics Grand Prix in Italy.</p>
             </div>
           </article>
           <article class="beat">
             <time datetime="2017">2017</time>
             <div>
               <h3>Schools, then remote plans</h3>
-              <p>Since 2017, coaching posts have included Admiralty Secondary School, Raffles Girls' School, Anglo-Chinese School (Primary) and ITE College East. Today the running plans are remote, written on Final Surge, and reviewed from the runs that upload.</p>
+              <p>Since 2017, coaching posts have included Admiralty Secondary School, Raffles Girls' School, Anglo-Chinese School (Primary) and ITE College East. Distance plans today are remote, written on Final Surge, and reviewed from the runs that upload.</p>
             </div>
           </article>
         </div>
 
         <h3 style="margin-top:1.6rem">Coaching highlights</h3>
         <div class="highlights">
+          <p class="pill">Coaching since 2010</p>
           <p class="pill">ITESC 2014 · overall college champion</p>
-          <p class="pill">2016 · IPC Athletics Grand Prix, Italy</p>
-          <p class="pill">2016 · under-18 200 m championship record</p>
-          <p class="pill">2016 · under-18 400 m title</p>
           <p class="pill">2010–12 · first youth coach, Athletics Satellite Centre</p>
         </div>
       </div>
@@ -547,7 +520,7 @@
           <li class="step"><span class="num">02</span><div><h3>Pay</h3><p>Checkout takes card, Apple Pay, Google Pay or PayNow. One payment covers the whole plan. Stripe emails the receipt.</p></div></li>
           <li class="step"><span class="num">03</span><div><h3>Final Surge invite within 24 hours</h3><p>The invite arrives at the email used to pay. The athlete account is free, on the web and in the mobile app. Use that same email.</p></div></li>
           <li class="step"><span class="num">04</span><div><h3>Connect the watch</h3><p>Link Garmin, COROS, Apple Watch, Suunto or Amazfit. Planned workouts go to the watch. Completed runs come back.</p></div></li>
-          <li class="step"><span class="num">05</span><div><h3>Time-trial week</h3><p>The first week is a few easy runs and one time trial. Each later workout uses a zone: Easy, Marathon, Threshold, Interval or Repetition.</p></div></li>
+          <li class="step"><span class="num">05</span><div><h3>The first week sets the paces</h3><p>Each later workout uses a zone: Easy, Marathon, Threshold, Interval or Repetition.</p></div></li>
         </ol>
       </div>
     </section>
@@ -675,7 +648,7 @@
           </details>
           <details>
             <summary>How are my paces decided?</summary>
-            <p>From a time trial in the first week. Later workouts can change after the coach reviews the runs that uploaded.</p>
+            <p>From the opening week. Later workouts can change after the coach reviews the runs that uploaded.</p>
           </details>
           <details>
             <summary>Which watches sync?</summary>
@@ -698,7 +671,7 @@
         <div class="close">
           <p class="eyebrow">When you are ready</p>
           <h2 id="start-title">Choose a plan and pay.</h2>
-          <p class="lede">After checkout, the Final Surge invite arrives within 24 hours. Then you connect your watch and start the time-trial week.</p>
+          <p class="lede">After checkout, the Final Surge invite arrives within 24 hours. Then you connect your watch and the plan begins.</p>
           <div class="actions">
             <a class="btn" href="#plans">Choose a plan</a>
             <a class="btn btn-ghost" href="mailto:coach.hafiz@gmail.com">Email a question</a>
