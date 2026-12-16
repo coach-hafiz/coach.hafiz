@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical clearance letter · Coach Ha.pace</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,650&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #111; --line: #e5e5e5; --crimson: #d0121a; --crimson-deep: #a50d14; --white: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Atkinson Hyperlegible", "Segoe UI", sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--white); }
+    a { color: var(--crimson-deep); }
+    :focus-visible { outline: 3px solid var(--crimson); outline-offset: 3px; }
+    .wrap { width: min(760px, calc(100% - 2rem)); margin-inline: auto; }
+    .bar { border-bottom: 1px solid var(--line); }
+    .bar-inner { width: min(1080px, calc(100% - 2rem)); margin-inline: auto; min-height: 4.2rem; display: flex; align-items: center; justify-content: space-between; }
+    .brand { color: var(--ink); text-decoration: none; font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: 1.25rem; }
+    h1 { font-family: Fraunces, Georgia, serif; color: var(--crimson); font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.15; margin: 2rem 0 0; }
+    p, li { margin: 0.7rem 0 0; }
+    ul { margin: 0.8rem 0 0; padding-left: 1.2rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+    button, .btn { font: inherit; font-weight: 700; background: var(--crimson); color: var(--white); border: 0; border-radius: 999px; min-height: 48px; padding: 0.7rem 1.15rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    button:hover, .btn:hover { background: var(--crimson-deep); color: var(--white); }
+    @media print {
+      .bar, .actions, footer { display: none; }
+      body { font-size: 12pt; }
+      a { color: #111; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="/">Coach Ha.pace</a>
+      <a href="/welcome">Back</a>
+    </div>
+  </header>
+  <main class="wrap" id="letter">
+    <h1>Medical clearance for running training</h1>
+    <p class="actions">
+      <button type="button" id="print">Print</button>
+      <button type="button" id="download">Download</button>
+    </p>
+    <p>To: Coach Ha.pace (coach.hafiz@gmail.com)</p>
+    <p>Athlete's full name: ______ &nbsp; Date of birth: ______</p>
+    <p>I am a medical practitioner registered in Singapore (or in the athlete's country of residence). I have assessed the athlete named above.</p>
+    <ul>
+      <li>[ ] The athlete is medically cleared to take part in a structured running training plan, including easy runs, tempo and interval sessions, time trials and races of up to ______ km.</li>
+      <li>[ ] The athlete is cleared, with these limits: ______</li>
+      <li>[ ] The athlete is not cleared to take part at this time.</li>
+    </ul>
+    <p>Relevant conditions or notes the coach should know (optional, with the athlete's consent): ______</p>
+    <p>Doctor's name: ______ &nbsp; MCR number (or registration number): ______ &nbsp; Clinic: ______</p>
+    <p>Signature and clinic stamp: ______ &nbsp; Date: ______</p>
+  </main>
+  <script>
+    document.getElementById("print").addEventListener("click", function () { window.print(); });
+    document.getElementById("download").addEventListener("click", function () {
+      var text = document.getElementById("letter").innerText.replace(/\n{3,}/g, "\n\n").trim() + "\n";
+      var blob = new Blob([text], { type: "text/plain" });
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "coach-hapace-medical-clearance.txt";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  </script>
+</body>
+</html>

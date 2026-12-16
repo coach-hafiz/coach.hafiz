@@ -92,6 +92,39 @@
     .faq { display: grid; gap: 0.6rem; }
     footer { padding: 2rem 0 2.6rem; color: var(--muted); }
     footer a { color: var(--ink); }
+    .onboarding {
+      margin-top: 1.6rem;
+      background: #fff;
+      color: #111;
+      border: 1px solid #e5e5e5;
+      border-radius: 16px;
+      padding: 1.1rem 1rem 1.2rem;
+    }
+    .onboarding h2, .onboarding h3 { color: #d0121a; margin-top: 0; }
+    .onboarding h3 { font-size: 1.2rem; margin-top: 1.4rem; }
+    .onboarding p, .onboarding legend, .onboarding label { color: #111; }
+    .onboarding .help, .onboarding .fine { color: #333; }
+    .field { display: grid; gap: 0.3rem; margin-top: 0.9rem; }
+    .field input[type="text"], .field input[type="email"], .field input[type="date"], .onboarding textarea {
+      font: inherit; color: #111; background: #fff; border: 1px solid #111; border-radius: 10px; padding: 0.65rem 0.75rem; width: 100%;
+    }
+    .onboarding textarea { min-height: 5.5rem; margin-top: 0.4rem; }
+    .checks { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; margin-top: 0.45rem; }
+    .checks label, .agree { display: flex; gap: 0.55rem; align-items: flex-start; }
+    .question { border: 0; padding: 0.85rem 0 0; margin: 0; border-top: 1px solid #e5e5e5; }
+    .question legend { font-weight: 700; padding: 0; }
+    .agree { margin-top: 0.9rem; }
+    .note {
+      background: #fff; color: #111; border: 2px solid #d0121a; border-radius: 14px; padding: 0.9rem 1rem; margin-top: 0.9rem;
+    }
+    .submit {
+      margin-top: 1rem; font: inherit; font-weight: 700; background: #d0121a; color: #fff; border: 0; border-radius: 999px;
+      min-height: 48px; padding: 0.7rem 1.15rem; cursor: pointer;
+    }
+    .submit:hover { background: #a50d14; }
+    .submit:disabled { opacity: 0.55; cursor: not-allowed; }
+    .error { color: #a50d14; font-weight: 700; margin-top: 0.8rem; }
+    .foot { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
   </style>
 </head>
 <body>
@@ -107,6 +140,84 @@
     <h1>You're in. Welcome to Coach Ha.pace!</h1>
     <p class="lede" id="thanks">Thanks for signing up for <span id="plan-prefix"></span><strong id="plan-name">your plan</strong>. Your payment went through, and Stripe has emailed your receipt.</p>
     <p class="callout" id="monthly-note" hidden><strong>Plan graduates only.</strong> Monthly coaching is only for athletes who have finished a Coach Ha.pace plan. New runners should <a href="/#plans">start with a plan</a>.</p>
+
+    <section class="onboarding" id="onboarding" aria-labelledby="form-title">
+      <h2 id="form-title">Before your plan starts</h2>
+      <p>Please answer every question honestly. Your answers are confidential and are used only to decide whether it is safe for you to start. This screening is for new customers aged 18 or older.</p>
+      <form id="athlete-form" novalidate>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="full_name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email address you paid with</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input id="dob" name="date_of_birth" type="date" required />
+          <p class="fine">Used only to confirm you are 18 or older.</p>
+        </div>
+        <label class="agree">
+          <input id="adult" name="adult_confirm" type="checkbox" value="yes" />
+          <span>I confirm I am 18 or older.</span>
+        </label>
+        <p class="note" id="under-18" hidden>Coaching is only for athletes aged 18 or older. If you are under 18, the plan will be cancelled before it starts and you will receive a full refund. Email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
+
+        <h3 style="margin-top:1.4rem">Health screening</h3>
+        <fieldset class="question"><legend>1. Has a doctor ever told you that you have a heart condition, or that you should only exercise under medical supervision?</legend><div class="checks"><label><input type="radio" name="q1" value="no" required /> No</label><label><input type="radio" name="q1" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>2. Do you feel pain, pressure or tightness in your chest at rest, during daily activities, or when you exercise?</legend><div class="checks"><label><input type="radio" name="q2" value="no" required /> No</label><label><input type="radio" name="q2" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>3. In the past 12 months, have you had dizziness that made you lose your balance, or lost consciousness? (Answer No if it was only from over-breathing.)</legend><div class="checks"><label><input type="radio" name="q3" value="no" required /> No</label><label><input type="radio" name="q3" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>4. Do you have, or have you ever been told you have, high blood pressure, diabetes, asthma or another lung condition, a heart rhythm problem, or any other long-term medical condition?</legend><div class="checks"><label><input type="radio" name="q4" value="no" required /> No</label><label><input type="radio" name="q4" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>5. Do you take prescribed medicine for your blood pressure, heart, or another long-term condition?</legend><div class="checks"><label><input type="radio" name="q5" value="no" required /> No</label><label><input type="radio" name="q5" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>6. Do you have a bone, joint or muscle problem (for example knee, ankle, hip, shin or back) that could get worse with running, or that limits how you exercise now?</legend><div class="checks"><label><input type="radio" name="q6" value="no" required /> No</label><label><input type="radio" name="q6" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>7. Have you had surgery, a fracture, or a hospital stay in the past 12 months?</legend><div class="checks"><label><input type="radio" name="q7" value="no" required /> No</label><label><input type="radio" name="q7" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>8. Are you currently ill, or recovering from an illness with fever in the past 7 days?</legend><div class="checks"><label><input type="radio" name="q8" value="no" required /> No</label><label><input type="radio" name="q8" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>9. Do you have sickle cell trait or disease, thalassaemia, anaemia, or another blood disorder?</legend><div class="checks"><label><input type="radio" name="q9" value="no" required /> No</label><label><input type="radio" name="q9" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>10. Have you ever had heat stroke, heat exhaustion, or collapsed from heat during exercise?</legend><div class="checks"><label><input type="radio" name="q10" value="no" required /> No</label><label><input type="radio" name="q10" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>11. Have you ever fainted, collapsed or had chest symptoms during or just after exercise?</legend><div class="checks"><label><input type="radio" name="q11" value="no" required /> No</label><label><input type="radio" name="q11" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>12. Has a close family member (parent, brother or sister) died suddenly from a heart problem before the age of 50?</legend><div class="checks"><label><input type="radio" name="q12" value="no" required /> No</label><label><input type="radio" name="q12" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>13. Are you pregnant, or have you given birth in the past 6 months?</legend><div class="checks"><label><input type="radio" name="q13" value="no" required /> No</label><label><input type="radio" name="q13" value="yes" /> Yes</label></div></fieldset>
+        <fieldset class="question"><legend>14. Is there any other health reason you know of why you should not do running or high-intensity training?</legend><div class="checks"><label><input type="radio" name="q14" value="no" required /> No</label><label><input type="radio" name="q14" value="yes" /> Yes</label></div></fieldset>
+
+        <div id="yes-follow" hidden>
+          <label class="field" for="details">If you answered Yes to any question, please give brief details (condition, when, and any advice from your doctor).</label>
+          <textarea id="details" name="details"></textarea>
+          <div class="note" id="clearance-note">
+            <p><strong>A doctor's written clearance is needed before your plan starts.</strong></p>
+            <p>Take this letter to a doctor, then upload the signed copy or email it. <a href="/clearance-letter">Open the clearance letter</a> to print or download it.</p>
+            <label class="field" for="clearance">Upload the signed letter (optional). PDF, JPG or PNG, 10 MB maximum.</label>
+            <input id="clearance" name="clearance" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" />
+            <p>Or email it to <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
+          </div>
+        </div>
+
+        <label class="agree">
+          <input id="truth" name="truth" type="checkbox" value="yes" />
+          <span>I confirm that my answers are true and complete, and I will tell the Coach if my health changes.</span>
+        </label>
+        <label class="agree">
+          <input id="accepted" name="accepted_box" type="checkbox" value="yes" />
+          <span>I have read and understood this <a href="/terms" target="_blank" rel="noopener noreferrer">Athlete Agreement</a>. I understand the inherent risks of running and high-intensity training, and that coaching is remote with no supervision during training. I accept my responsibilities, including honest health disclosure, training within my limits and following medical advice. I accept this agreement.</span>
+        </label>
+        <div class="field">
+          <label for="signature">Full name (typed signature)</label>
+          <input id="signature" name="typed_signature" type="text" autocomplete="name" required />
+          <p class="fine">Type your full name. It must match the name above. This is your electronic signature.</p>
+        </div>
+        <div class="field">
+          <label for="signed-date">Date</label>
+          <input id="signed-date" name="signed_date" type="date" required />
+        </div>
+        <p class="error" id="form-error" hidden></p>
+        <button class="submit" id="submit" type="submit">Submit the form</button>
+      </form>
+      <div id="confirmation" hidden>
+        <h2>Form received</h2>
+        <p id="confirmation-text"></p>
+      </div>
+    </section>
+
     <p class="lede">Here's what happens next, and what you need to do to get your workouts onto your watch.</p>
     <p class="callout"><strong>One thing to remember:</strong> use the <strong>same email address you just paid with</strong> when you create your Final Surge account. That's the address your coaching invite goes to.</p>
 
@@ -115,8 +226,8 @@
       <li class="step">
         <span class="num">1</span>
         <div>
-          <h3>Within 24 hours: your Final Surge invite arrives</h3>
-          <p>Hafiz sends a coaching invite from Final Surge to your checkout email. Can't find it? Check your spam or promotions folder.</p>
+          <h3 id="invite-title">Within 24 hours after this form, and after clearance if needed</h3>
+          <p id="invite-copy">Hafiz sends a coaching invite from Final Surge to your checkout email within 24 hours after you submit the form on this page, and after a doctor's written clearance if any health answer is yes. Can't find it? Check your spam or promotions folder.</p>
         </div>
       </li>
       <li class="step">
@@ -227,14 +338,14 @@
       </details>
       <details>
         <summary>I haven't received my invite after 24 hours.</summary>
-        <p>Check your spam folder first, then log in to Final Surge with your checkout email, because the invite also shows up as a notification there. Still nothing? Email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a> with the email address you paid with.</p>
+        <p>The invite is sent within 24 hours after you submit the form, and after a doctor's written clearance if any answer is yes. Plan graduates on monthly coaching skip the form, and the invite is sent within 24 hours of payment. Check your spam folder first, then log in to Final Surge with your checkout email, because the invite also shows up as a notification there. Still nothing? Email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a> with the email address you paid with.</p>
       </details>
     </div>
   </main>
   <footer>
     <div class="wrap">
       <p><strong>Coach Ha.pace</strong> · Remote running coach, based in Singapore.</p>
-      <p><a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a></p>
+      <p class="foot"><a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a> <a href="/terms">Athlete agreement</a> <a href="/privacy">Privacy</a></p>
     </div>
   </footer>
   <script>
@@ -255,11 +366,122 @@
       if (isMonthly) {
         document.getElementById("thanks").innerHTML = "Thanks for continuing with <strong>monthly coaching for plan graduates</strong>. Your payment went through, and Stripe has emailed your receipt.";
         document.getElementById("monthly-note").hidden = false;
+        document.getElementById("onboarding").hidden = true;
+        document.getElementById("invite-title").textContent = "Within 24 hours: your Final Surge invite arrives";
+        document.getElementById("invite-copy").textContent = "Hafiz sends a coaching invite from Final Surge to your checkout email. Plan graduates skip the form. Can't find it? Check your spam or promotions folder.";
       } else {
         var name = plan && names[plan];
         document.getElementById("plan-prefix").textContent = name ? "the " : "";
         document.getElementById("plan-name").textContent = name || "your plan";
       }
+    })();
+    (function () {
+      var form = document.getElementById("athlete-form");
+      if (!form || document.getElementById("onboarding").hidden) return;
+      var params = new URLSearchParams(window.location.search);
+      function singaporeToday() {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      }
+      function isAdult(dob) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) return false;
+        var parts = dob.split("-").map(Number);
+        var today = singaporeToday().split("-").map(Number);
+        var age = today[0] - parts[0];
+        if (today[1] < parts[1] || (today[1] === parts[1] && today[2] < parts[2])) age -= 1;
+        return age >= 18;
+      }
+      document.getElementById("signed-date").value = singaporeToday();
+      var under = document.getElementById("under-18");
+      var yesBox = document.getElementById("yes-follow");
+      var error = document.getElementById("form-error");
+      var submit = document.getElementById("submit");
+      function anyYes() {
+        return Array.prototype.some.call(form.querySelectorAll('input[type="radio"][value="yes"]'), function (input) { return input.checked; });
+      }
+      function refresh() {
+        var dob = document.getElementById("dob").value;
+        var tooYoung = dob && !isAdult(dob);
+        under.hidden = !tooYoung;
+        submit.disabled = !!tooYoung;
+        yesBox.hidden = !anyYes();
+      }
+      form.addEventListener("change", refresh);
+      form.addEventListener("input", refresh);
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        error.hidden = true;
+        var dob = document.getElementById("dob").value;
+        if (!dob || !isAdult(dob)) {
+          under.hidden = false;
+          submit.disabled = true;
+          return;
+        }
+        if (!document.getElementById("adult").checked) {
+          error.textContent = "Tick “I confirm I am 18 or older” to continue.";
+          error.hidden = false;
+          return;
+        }
+        if (!document.getElementById("truth").checked || !document.getElementById("accepted").checked) {
+          error.textContent = "Tick both confirmation boxes to continue.";
+          error.hidden = false;
+          return;
+        }
+        var fullName = document.getElementById("full-name").value.trim().replace(/\s+/g, " ");
+        var signature = document.getElementById("signature").value.trim().replace(/\s+/g, " ");
+        if (!fullName || signature.toLowerCase() !== fullName.toLowerCase()) {
+          error.textContent = "Type your full name as your signature. It must match the name above.";
+          error.hidden = false;
+          return;
+        }
+        for (var i = 1; i <= 14; i += 1) {
+          if (!form.querySelector('input[name="q' + i + '"]:checked')) {
+            error.textContent = "Answer yes or no to every health question.";
+            error.hidden = false;
+            return;
+          }
+        }
+        var file = document.getElementById("clearance").files[0];
+        if (anyYes() && file && file.size > 10 * 1024 * 1024) {
+          error.textContent = "That file is over 10 MB. Email it to coach.hafiz@gmail.com.";
+          error.hidden = false;
+          return;
+        }
+        var data = new FormData(form);
+        data.set("full_name", fullName);
+        data.set("typed_signature", signature);
+        data.set("is_adult", "true");
+        data.set("accepted", "true");
+        data.set("plan", params.get("plan") || "");
+        data.set("tier", params.get("tier") || "");
+        if (!anyYes()) data.delete("clearance");
+        submit.disabled = true;
+        fetch("/api/onboarding", { method: "POST", body: data })
+          .then(function (response) {
+            return response.json().then(function (body) { return { ok: response.status === 201, body: body }; });
+          })
+          .then(function (result) {
+            if (!result.ok) {
+              error.textContent = (result.body && result.body.error) || "The form could not be saved. Email coach.hafiz@gmail.com.";
+              error.hidden = false;
+              submit.disabled = false;
+              return;
+            }
+            var message = "The Final Surge invite arrives within 24 hours after this form.";
+            if (result.body.clearance_status === "pending") {
+              message = result.body.uploaded
+                ? "Your clearance letter was received. A doctor's written clearance is needed before your plan starts. The Final Surge invite arrives within 24 hours after this form and that clearance."
+                : "A doctor's written clearance is needed before your plan starts. Email it to coach.hafiz@gmail.com if you have not sent it. The Final Surge invite arrives within 24 hours after this form and that clearance.";
+            }
+            document.getElementById("confirmation-text").textContent = message;
+            form.hidden = true;
+            document.getElementById("confirmation").hidden = false;
+          })
+          .catch(function () {
+            error.textContent = "The form could not be saved. Email coach.hafiz@gmail.com.";
+            error.hidden = false;
+            submit.disabled = false;
+          });
+      });
     })();
   </script>
 </body>
