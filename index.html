@@ -293,6 +293,7 @@
       border-radius: 16px;
       padding: 1.1rem;
     }
+    .monthly .btn { width: 100%; max-width: 100%; min-width: 0; text-align: center; white-space: normal; }
     .terms { font-size: 0.92rem; margin: 1rem 0 0; padding-left: 1.1rem; }
     .terms li { margin: 0.3rem 0; }
     .faq { display: grid; gap: 0.55rem; }
@@ -337,6 +338,7 @@
       .grid { grid-template-columns: 1fr 1fr 1fr; }
       .feature { padding: 2rem 2rem 2.2rem; }
       .monthly { grid-template-columns: 1fr auto; align-items: center; }
+      .monthly .btn { width: auto; }
       .foot { grid-template-columns: 1.4fr 1fr 1fr; }
       .close { padding: 2.4rem 2.2rem; }
     }
@@ -535,7 +537,7 @@
     <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="wrap">
         <h2 id="plans-title">Simple, upfront pricing</h2>
-        <p class="intro">One payment covers your whole plan: the time-trial week, personal training paces, every workout on your Final Surge calendar and synced to your watch, and coach feedback on every run.</p>
+        <p class="intro">One payment covers your whole plan: the time-trial week, personal training paces, every workout on your Final Surge calendar and synced to your watch, and coach feedback on every run. New runners start with one of these plans. Monthly coaching, below, is only for athletes who have finished a plan.</p>
         <p class="banner">Founding athlete price: first 5 athletes or until 31 Mar 2027.</p>
         <div class="plans">
           <article class="plan">
@@ -605,14 +607,14 @@
         <p class="includes"><strong>Every plan includes:</strong> time-trial week · personal pace zones · full plan on your Final Surge calendar · workouts synced to Garmin, COROS, Apple Watch, Suunto or Amazfit · coach feedback on every workout · remote coaching from anywhere.</p>
         <div class="monthly">
           <div>
-            <h3>Monthly coaching: S$99/month</h3>
-            <p>Keep training with fresh blocks and the same feedback. Cancel any time.</p>
+            <h3>Monthly coaching for plan graduates</h3>
+            <p>Only after you finish a Coach Ha.pace plan: fresh blocks and the same feedback, S$99/month. New runners start with a plan above. Cancel any time.</p>
           </div>
-          <a class="btn" href="https://buy.stripe.com/dRm9AUfwT6WJfs8crvfQI0f">Start monthly coaching</a>
+          <a class="btn" href="https://buy.stripe.com/dRm9AUfwT6WJfs8crvfQI0f">Continue monthly (plan graduates)</a>
         </div>
         <ul class="terms">
           <li><strong>Pay once, upfront.</strong> Card, Apple Pay, Google Pay or PayNow at checkout.</li>
-          <li><strong>Monthly coaching after your plan:</strong> S$99 a month, cancel any time.</li>
+          <li><strong>Monthly coaching is for plan graduates only:</strong> S$99 a month after you finish a Coach Ha.pace plan, cancel any time. New runners start with a plan.</li>
           <li><strong>One pause</strong> per plan for injury or NS commitments.</li>
           <li><strong>Refunds:</strong> a full refund if you cancel before your plan is loaded onto your calendar. If you stop after the plan has started, you get a pro-rata refund for the unused full weeks.</li>
           <li><strong>Founding athlete price:</strong> for the first 5 athletes or until 31 Mar 2027, whichever comes first.</li>
@@ -645,6 +647,10 @@
       <div class="wrap">
         <h2 id="faq-title">Questions</h2>
         <div class="faq">
+          <details>
+            <summary>Can I start with monthly coaching?</summary>
+            <p>No. Monthly coaching at S$99 a month is only for athletes who have finished one of the Coach Ha.pace plans. New runners start with a plan. After that plan, you can continue month to month and cancel any time.</p>
+          </details>
           <details>
             <summary>Is coaching remote?</summary>
             <p>Yes. Everything is online. You run on your own. There is no arranged session to attend.</p>
