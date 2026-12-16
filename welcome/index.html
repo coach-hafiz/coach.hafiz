@@ -106,6 +106,7 @@
     <p class="eyebrow" style="margin:2rem 0 0.6rem;color:#0e5c48;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:0.82rem">Payment received</p>
     <h1>You're in. Welcome to Coach Ha.pace!</h1>
     <p class="lede" id="thanks">Thanks for signing up for <span id="plan-prefix"></span><strong id="plan-name">your plan</strong>. Your payment went through, and Stripe has emailed your receipt.</p>
+    <p class="callout" id="monthly-note" hidden><strong>Plan graduates only.</strong> Monthly coaching is only for athletes who have finished a Coach Ha.pace plan. New runners should <a href="/#plans">start with a plan</a>.</p>
     <p class="lede">Here's what happens next, and what you need to do to get your workouts onto your watch.</p>
     <p class="callout"><strong>One thing to remember:</strong> use the <strong>same email address you just paid with</strong> when you create your Final Surge account. That's the address your coaching invite goes to.</p>
 
@@ -245,13 +246,20 @@
         "10km": "10 km Training Plan",
         "half-marathon": "Half Marathon Training Plan",
         "marathon-novice": "Marathon Novice Training Plan",
-        "marathon-2q": "Marathon Advanced (2Q) Training Plan",
-        "monthly": "monthly coaching"
+        "marathon-2q": "Marathon Advanced (2Q) Training Plan"
       };
-      var plan = new URLSearchParams(window.location.search).get("plan");
-      var name = plan && names[plan];
-      document.getElementById("plan-prefix").textContent = name ? "the " : "";
-      document.getElementById("plan-name").textContent = name || "your plan";
+      var params = new URLSearchParams(window.location.search);
+      var plan = params.get("plan");
+      var tier = params.get("tier");
+      var isMonthly = plan === "monthly" || tier === "monthly";
+      if (isMonthly) {
+        document.getElementById("thanks").innerHTML = "Thanks for continuing with <strong>monthly coaching for plan graduates</strong>. Your payment went through, and Stripe has emailed your receipt.";
+        document.getElementById("monthly-note").hidden = false;
+      } else {
+        var name = plan && names[plan];
+        document.getElementById("plan-prefix").textContent = name ? "the " : "";
+        document.getElementById("plan-name").textContent = name || "your plan";
+      }
     })();
   </script>
 </body>
