@@ -186,7 +186,7 @@
           <div class="note" id="clearance-note">
             <p><strong>A doctor's written clearance is needed before your plan starts.</strong></p>
             <p>Take this letter to a doctor, then upload the signed copy or email it. <a href="/clearance-letter">Open the clearance letter</a> to print or download it.</p>
-            <label class="field" for="clearance">Upload the signed letter (optional). PDF, JPG or PNG, 10 MB maximum.</label>
+            <label class="field" for="clearance">Upload the signed letter (optional). PDF, JPG or PNG. Files up to 4 MB can be sent here. For a larger letter, up to 10 MB, email it instead.</label>
             <input id="clearance" name="clearance" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" />
             <p>Or email it to <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
           </div>
@@ -446,6 +446,11 @@
           error.hidden = false;
           return;
         }
+        if (anyYes() && file && file.size > 4 * 1024 * 1024) {
+          error.textContent = "That file is too large to send through the site. Email it to coach.hafiz@gmail.com, then submit the form without the file.";
+          error.hidden = false;
+          return;
+        }
         var data = new FormData(form);
         data.set("full_name", fullName);
         data.set("typed_signature", signature);
@@ -457,7 +462,14 @@
         submit.disabled = true;
         fetch("/api/onboarding", { method: "POST", body: data })
           .then(function (response) {
-            return response.json().then(function (body) { return { ok: response.status === 201, body: body }; });
+            if (response.status === 413) {
+              return { ok: false, body: { error: "That file is too large to send through the site. Email it to coach.hafiz@gmail.com, then submit the form without the file." } };
+            }
+            return response.text().then(function (text) {
+              var body = {};
+              try { body = JSON.parse(text); } catch (e) { body = {}; }
+              return { ok: response.status === 201, body: body };
+            });
           })
           .then(function (result) {
             if (!result.ok) {
