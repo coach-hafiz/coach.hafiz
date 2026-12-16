@@ -4,31 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Coach Ha.pace – Remote Running Coach</title>
-  <meta name="description" content="Remote running coach in Singapore. Structured, personalised plans on Final Surge, with paces set from a time trial. Plans for 2.4 km through the marathon." />
+  <meta name="description" content="Remote running coach in Singapore. Structured plans on Final Surge, paces from a time trial, and logged race improvements from athletes who agreed to share them." />
   <link rel="canonical" href="https://coachhapace.com" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Coach Ha.pace" />
   <meta property="og:title" content="Coach Ha.pace – Remote Running Coach" />
-  <meta property="og:description" content="Remote running coach in Singapore. Structured, personalised plans on Final Surge, with paces set from a time trial. Plans for 2.4 km through the marathon." />
+  <meta property="og:description" content="Remote running coach in Singapore. Structured plans on Final Surge, paces from a time trial, and logged race improvements from athletes who agreed to share them." />
   <meta property="og:url" content="https://coachhapace.com" />
-  <meta name="theme-color" content="#14352c" />
+  <meta name="theme-color" content="#1a120f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f4efe6;
-      --paper-2: #ebe4d6;
-      --ink: #17241f;
-      --muted: #3a4a43;
-      --line: #d9d0c0;
-      --green: #0e5c48;
-      --green-deep: #14352c;
-      --green-soft: #e4f1eb;
-      --clay: #9a3e28;
-      --white: #fffcf7;
-      --shadow: 0 16px 40px rgba(20, 53, 44, 0.08);
-      --header: 4.5rem;
+      --paper: #f6f3ee;
+      --paper-2: #efe8df;
+      --ink: #1a120f;
+      --muted: #4a3f38;
+      --line: #e0d5c8;
+      --crimson: #c92b1e;
+      --crimson-deep: #8e1c14;
+      --white: #fffdfb;
+      --header: 4.6rem;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -42,34 +39,22 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .roller-track { animation: none !important; }
     }
-    a { color: var(--green); }
-    a:hover { color: var(--green-deep); }
-    :focus-visible {
-      outline: 3px solid var(--clay);
-      outline-offset: 3px;
-    }
+    a { color: var(--crimson-deep); }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--crimson); outline-offset: 3px; }
     .skip {
-      position: absolute;
-      left: 1rem;
-      top: -4rem;
-      background: var(--white);
-      color: var(--ink);
-      padding: 0.6rem 0.9rem;
-      z-index: 20;
+      position: absolute; left: 1rem; top: -4rem; z-index: 30;
+      background: var(--white); color: var(--ink); padding: 0.6rem 0.9rem;
     }
     .skip:focus { top: 0.6rem; }
-    .wrap {
-      width: min(1080px, calc(100% - 2rem));
-      margin-inline: auto;
-    }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
     .bar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(244, 239, 230, 0.94);
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 243, 238, 0.94);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
     }
     .bar-inner {
       display: grid;
@@ -78,195 +63,223 @@
       align-items: center;
       column-gap: 1rem;
     }
-    .brand { grid-area: brand; padding: 0.85rem 0; }
-    .bar .btn-small { grid-area: cta; }
-    .nav { grid-area: nav; }
     .brand {
+      grid-area: brand;
+      padding: 0.85rem 0;
       color: var(--ink);
       text-decoration: none;
       font-family: Fraunces, Georgia, serif;
       font-weight: 650;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
     }
+    .bar .btn-small { grid-area: cta; }
     .nav {
+      grid-area: nav;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem 0.85rem;
+      gap: 0.45rem 0.9rem;
       margin: 0;
-      padding: 0 0 0.9rem;
+      padding: 0 0 0.85rem;
     }
-    .nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
+    .nav a { color: var(--muted); text-decoration: none; }
     .nav a:hover { color: var(--ink); }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 48px;
-      padding: 0.7rem 1.1rem;
-      background: var(--green-deep);
+      padding: 0.7rem 1.15rem;
+      background: var(--crimson);
       color: var(--white);
       text-decoration: none;
       border-radius: 999px;
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
-    .btn:hover { background: var(--green); color: var(--white); }
+    .btn:hover { background: var(--crimson-deep); color: var(--white); }
     .btn-ghost {
       background: transparent;
       color: var(--ink);
       border: 1.5px solid var(--ink);
     }
     .btn-ghost:hover { background: var(--ink); color: var(--white); }
-    .btn-small { min-height: 42px; padding: 0.45rem 0.9rem; font-size: 0.95rem; }
+    .btn-small { min-height: 42px; padding: 0.45rem 0.95rem; font-size: 0.95rem; }
     h1, h2, h3 {
       font-family: Fraunces, Georgia, serif;
       font-weight: 650;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.08;
       margin: 0;
     }
-    h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); }
-    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
-    h3 { font-size: 1.25rem; }
+    h1 { font-size: clamp(2.7rem, 8vw, 5.4rem); }
+    h2 { font-size: clamp(2rem, 5vw, 3.3rem); }
+    h3 { font-size: 1.35rem; line-height: 1.2; }
     p { margin: 0; }
-    .hero {
-      padding: 2.5rem 0 3rem;
-    }
-    .hero-grid {
-      display: grid;
-      gap: 2rem;
-    }
     .eyebrow {
       margin: 0 0 0.8rem;
-      color: var(--green);
+      color: var(--crimson);
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
-    .lede {
-      margin-top: 1rem;
-      max-width: 38rem;
-      font-size: 1.15rem;
-      color: var(--muted);
+    .hero { padding: 2.6rem 0 2.2rem; }
+    .lede { margin-top: 1.1rem; max-width: 38rem; font-size: 1.15rem; color: var(--muted); }
+    .roller {
+      margin: 1.2rem 0 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-style: italic;
+      font-weight: 560;
     }
-    .actions {
+    .roller-window {
+      display: inline-block;
+      height: 1.25em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .roller-track { display: block; animation: roll 16s steps(6, end) infinite; }
+    .roller-track span { display: block; height: 1.25em; }
+    @keyframes roll {
+      from { transform: translateY(0); }
+      to { transform: translateY(-7.5em); }
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+    .fine { margin-top: 0.8rem; color: var(--muted); }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .stat { padding: 1.2rem 0.2rem 1.3rem; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .stat strong {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .stat span { display: block; margin-top: 0.35rem; color: var(--muted); }
+    .section { padding: 3.4rem 0; scroll-margin-top: 6.5rem; }
+    .intro { max-width: 40rem; color: var(--muted); margin: 0.8rem 0 1.4rem; }
+    .feature {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 22px;
+      padding: 1.4rem 1.2rem 1.5rem;
+    }
+    .feature .eyebrow { color: #f0b2ab; }
+    .pair {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
+      align-items: baseline;
+      gap: 0.45rem 0.7rem;
+      margin-top: 0.6rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2.6rem, 8vw, 4.6rem);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
     }
-    .fine {
-      margin-top: 0.8rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .week {
-      margin: 0;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      padding: 1.1rem 1.1rem 1rem;
-    }
-    .week figcaption {
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-    }
-    .week ol {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    .delta { margin-top: 0.5rem; color: #ffb4a8; font-weight: 700; font-size: 1.15rem; }
+    .feature p.note, .card p { color: inherit; }
+    .feature .note { margin-top: 0.7rem; color: #eadfd4; max-width: 36rem; }
+    .spark { margin-top: 1rem; width: min(280px, 100%); height: auto; }
+    .grid {
       display: grid;
-      gap: 0.45rem;
+      gap: 0.8rem;
+      margin-top: 0.9rem;
     }
-    .week li {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: center;
-      padding: 0.45rem 0.2rem;
-      border-top: 1px solid var(--line);
-    }
-    .week .day { color: var(--muted); min-width: 2.2rem; }
-    .zone {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-    .zone-easy { color: #1d6b45; }
-    .zone-marathon { color: #1d4e89; }
-    .zone-threshold { color: #8a5a12; }
-    .zone-interval { color: var(--clay); }
-    .zone-rep { color: #5b2a86; }
-    section { padding: 3.2rem 0; scroll-margin-top: 9.25rem; }
-    section h2 { margin-bottom: 0.7rem; }
-    .intro { max-width: 40rem; color: var(--muted); margin-bottom: 1.5rem; }
-    .cards, .plans, .steps {
-      display: grid;
-      gap: 0.9rem;
-    }
-    .card, .plan, .step, .cred {
+    .card {
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 1.1rem 1.15rem 1.15rem;
+      padding: 1rem 1rem 1.05rem;
     }
-    .card h3, .step h3 { margin-bottom: 0.35rem; }
-    .card p, .step p, .plan p { color: var(--muted); }
+    .card .who { font-weight: 700; }
+    .card .event { color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; }
+    .card .times {
+      margin-top: 0.45rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .card .gain { margin-top: 0.25rem; color: var(--crimson); font-weight: 700; }
+    .card .meta { margin-top: 0.35rem; color: var(--muted); font-size: 0.95rem; }
+    .tag {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--paper-2);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .timeline { display: grid; gap: 0; margin-top: 1.2rem; }
+    .beat {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 0.8rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .beat time {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--crimson);
+    }
+    .highlights, .badges { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; }
+    .pill, .badge {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+    }
+    .badge { border-radius: 12px; }
+    .steps { display: grid; gap: 0.75rem; }
     .step {
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 0.9rem;
-      align-items: start;
+      gap: 0.8rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem;
     }
     .num {
       font-family: Fraunces, Georgia, serif;
       font-size: 1.6rem;
-      color: var(--green);
+      color: var(--crimson);
       line-height: 1;
-      padding-top: 0.15rem;
     }
-    .plans { grid-template-columns: 1fr; }
+    .step p { color: var(--muted); margin-top: 0.25rem; }
     .banner {
-      background: var(--green-deep);
-      color: var(--white);
+      background: var(--ink);
+      color: var(--paper);
       border-radius: 14px;
       padding: 0.9rem 1.1rem;
       margin: 0 0 1rem;
       font-weight: 700;
     }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 0.7rem;
-      margin: 0.45rem 0 0.15rem;
+    .plans { display: grid; gap: 0.85rem; }
+    .plan {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.05rem 1.05rem 1.15rem;
     }
-    .was {
-      color: var(--muted);
-      font-size: 1.15rem;
-      text-decoration: line-through;
-      text-decoration-thickness: 2px;
-    }
-    .now {
-      font-family: Fraunces, Georgia, serif;
-      font-size: 2.15rem;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-    .length, .perweek { color: var(--muted); font-size: 0.95rem; }
-    .plan .btn { width: 100%; margin-top: 0.9rem; }
-    .std {
-      display: inline-block;
-      margin-top: 0.55rem;
-      font-size: 0.92rem;
-    }
-    .includes, .terms { color: var(--muted); }
-    .includes { margin-top: 1.15rem; }
+    .length, .perweek, .includes, .terms, .intro { color: var(--muted); }
+    .price-row { display: flex; align-items: baseline; gap: 0.7rem; margin: 0.4rem 0 0.15rem; }
+    .was { color: var(--muted); font-size: 1.15rem; text-decoration: line-through; text-decoration-thickness: 2px; }
+    .now { font-family: Fraunces, Georgia, serif; font-size: 2.1rem; letter-spacing: -0.03em; line-height: 1; }
+    .plan .btn { width: 100%; margin-top: 0.85rem; }
+    .std { display: inline-block; margin-top: 0.5rem; font-size: 0.92rem; }
+    .includes { margin-top: 1.1rem; }
     .monthly {
       display: grid;
       gap: 0.8rem;
@@ -274,112 +287,55 @@
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 1.15rem;
+      padding: 1.1rem;
     }
     .terms { font-size: 0.92rem; margin: 1rem 0 0; padding-left: 1.1rem; }
     .terms li { margin: 0.3rem 0; }
-    .callout {
-      background: var(--green-soft);
-      border-radius: 14px;
-      padding: 0.95rem 1rem;
-      margin: 1rem 0 0;
-    }
-    .plan strong {
-      display: block;
-      font-family: Fraunces, Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 650;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.2rem;
-    }
-    .note {
-      margin-top: 1rem;
-      color: var(--muted);
-    }
-    .cred-grid {
-      display: grid;
-      gap: 0.9rem;
-      margin-bottom: 1rem;
-    }
-    .cred strong { display: block; margin-bottom: 0.25rem; }
-    .cert-list {
-      margin: 0.4rem 0 0;
-      padding-left: 1.1rem;
-      color: var(--muted);
-    }
-    .cert-list li { margin: 0.35rem 0; }
-    .faq { display: grid; gap: 0.6rem; }
-    details {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 0.85rem 1rem;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-    }
-    details p { margin-top: 0.6rem; color: var(--muted); }
+    .faq { display: grid; gap: 0.55rem; }
+    details { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 0.85rem 1rem; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin-top: 0.55rem; color: var(--muted); }
     .close {
-      background: var(--green-deep);
-      color: #f4efe6;
+      background: var(--ink);
+      color: var(--paper);
       border-radius: 22px;
-      padding: 2rem 1.3rem;
+      padding: 1.8rem 1.2rem;
     }
     .close h2, .close p { color: inherit; }
-    .close .lede { color: #d5e6df; }
-    .close .btn { background: var(--white); color: var(--green-deep); }
-    .close .btn:hover { background: var(--green-soft); }
-    .close .btn-ghost {
-      color: var(--white);
-      border-color: #d5e6df;
-    }
-    .close .btn-ghost:hover { background: var(--white); color: var(--green-deep); }
-    footer {
-      padding: 2rem 0 2.6rem;
-      color: var(--muted);
-    }
+    .close .lede { color: #eadfd4; }
+    .close .btn { background: var(--crimson); }
+    .close .btn-ghost { color: var(--paper); border-color: #eadfd4; }
+    .close .btn-ghost:hover { background: var(--paper); color: var(--ink); }
+    footer { padding: 2rem 0 2.6rem; color: var(--muted); }
     footer a { color: var(--ink); }
-    .foot {
-      display: grid;
-      gap: 1rem;
-    }
+    .foot { display: grid; gap: 1rem; }
     .foot ul { list-style: none; margin: 0; padding: 0; }
     .foot li { margin: 0.25rem 0; }
     .sr {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
     }
-    @media (min-width: 880px) {
-      .nav { padding-bottom: 0; }
+    @media (min-width: 720px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+      .stat + .stat { border-left: 1px solid var(--line); }
+      .stat:nth-child(n + 3) { border-top: 0; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .plans { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 980px) {
       .bar-inner {
         grid-template-columns: auto 1fr auto;
         grid-template-areas: "brand nav cta";
         min-height: var(--header);
       }
-      .brand { padding: 0; }
-      .nav { padding: 0; justify-content: end; }
-      .hero { padding: 4.5rem 0 4rem; }
-      .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        align-items: center;
-        gap: 3rem;
-      }
-      .cards { grid-template-columns: 1fr 1fr; }
-      .plans { grid-template-columns: 1fr 1fr; }
+      .brand, .nav { padding: 0; }
+      .nav { justify-content: end; }
+      .hero { padding: 4.2rem 0 3rem; }
+      .grid { grid-template-columns: 1fr 1fr 1fr; }
+      .feature { padding: 2rem 2rem 2.2rem; }
       .monthly { grid-template-columns: 1fr auto; align-items: center; }
-      .cred-grid { grid-template-columns: 1fr 1fr; }
-      .close { padding: 2.6rem 2.4rem; }
-      .foot {
-        grid-template-columns: 1.4fr 1fr 1fr;
-        align-items: start;
-      }
+      .foot { grid-template-columns: 1.4fr 1fr 1fr; }
+      .close { padding: 2.4rem 2.2rem; }
     }
   </style>
 </head>
@@ -390,11 +346,10 @@
       <a class="brand" href="#top">Coach Ha.pace</a>
       <a class="btn btn-small" href="#plans">Choose a plan</a>
       <nav class="nav" aria-label="Page">
-        <a href="#benefits">Benefits</a>
-        <a href="#who">Who it's for</a>
+        <a href="#results">Results</a>
+        <a href="#coach">Coach</a>
         <a href="#how">How it works</a>
         <a href="#plans">Pricing</a>
-        <a href="#credentials">Credentials</a>
         <a href="#faq">FAQ</a>
       </nav>
     </div>
@@ -402,127 +357,202 @@
 
   <main id="main">
     <div class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Remote running coach · Singapore</p>
-          <h1>A plan on your calendar. Paces from a time trial.</h1>
-          <p class="lede">Coach Ha.pace coaches runners remotely. You get a structured, personalised plan on Final Surge. The first week is a time trial, so every pace starts from your current fitness.</p>
-          <div class="actions">
-            <a class="btn" href="#plans">Choose a plan</a>
-            <a class="btn btn-ghost" href="https://www.instagram.com/coach.ha.pace/" target="_blank" rel="noopener noreferrer">Instagram @coach.ha.pace<span class="sr"> (opens in a new tab)</span></a>
-          </div>
-          <p class="fine">Questions? Email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
+      <div class="wrap">
+        <p class="eyebrow">Remote running coach · Singapore</p>
+        <h1>The clock moves. The plan is already written.</h1>
+        <p class="lede">Coach Ha.pace coaches runners remotely. Plans live on Final Surge. The first week is a time trial, so the paces start from current fitness. You do the running on your own.</p>
+        <p class="roller">Built for
+          <span class="roller-window" aria-hidden="true">
+            <span class="roller-track">
+              <span>a faster 2.4 km.</span>
+              <span>the 800 m.</span>
+              <span>a 5 km.</span>
+              <span>the 10 km.</span>
+              <span>a half marathon.</span>
+              <span>a marathon.</span>
+              <span>a faster 2.4 km.</span>
+            </span>
+          </span>
+        </p>
+        <p class="sr">Built for a faster 2.4 km, the 800 m, a 5 km, the 10 km, a half marathon, or a marathon.</p>
+        <div class="actions">
+          <a class="btn" href="#results">See the logs</a>
+          <a class="btn btn-ghost" href="#plans">Choose a plan</a>
         </div>
-        <figure class="week">
-          <figcaption>How a week is labelled. This is not your plan.</figcaption>
-          <ol>
-            <li><span class="day">Mon</span> <span class="zone zone-easy">Easy</span></li>
-            <li><span class="day">Tue</span> <span class="zone zone-interval">Interval</span></li>
-            <li><span class="day">Wed</span> <span class="zone zone-easy">Easy</span></li>
-            <li><span class="day">Thu</span> <span class="zone zone-threshold">Threshold</span></li>
-            <li><span class="day">Fri</span> <span class="zone zone-easy">Easy</span></li>
-            <li><span class="day">Sat</span> <span class="zone zone-rep">Repetition</span></li>
-            <li><span class="day">Sun</span> <span class="zone zone-marathon">Marathon</span></li>
-          </ol>
-        </figure>
+        <p class="fine">Questions? Email <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
       </div>
     </div>
 
-    <section id="benefits" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <section class="stats" aria-label="Facts">
+        <p class="stat"><strong>2010</strong><span>Coaching since</span></p>
+        <p class="stat"><strong>11.85s</strong><span>100 m personal best</span></p>
+        <p class="stat"><strong>4</strong><span>Athletes featured here</span></p>
+        <p class="stat"><strong>2016</strong><span>National coach, IPC Grand Prix</span></p>
+      </section>
+    </div>
+
+    <section class="section" id="results" aria-labelledby="results-title">
       <div class="wrap">
-        <h2 id="benefits-title">What you get</h2>
-        <p class="intro">Coaching is the plan, the paces, and a review of the runs you actually do. You train on your own. The coach does not run the session with you.</p>
-        <div class="cards">
+        <p class="eyebrow">From the training logs</p>
+        <h2 id="results-title">Times they agreed to share.</h2>
+        <p class="intro">Four athletes. Each pair is a logged result to a later logged result. Time trials are marked. Race names are used where the plan names the race. Nothing here is a promise about your own running.</p>
+
+        <article class="feature">
+          <p class="eyebrow">Featured</p>
+          <h3>Naufal Jamal · 2.4 km</h3>
+          <p class="pair"><span>15:00</span><span aria-hidden="true">→</span><span>13:15</span></p>
+          <p class="delta">−1:45 · 11.7%</p>
+          <p class="note">Logged 2.4 km results, 7 Apr 2026 to 21 Jul 2026. The path was 15:00, then 13:52 on 11 May, 13:39 on 23 Jun, and 13:15 on 21 Jul. The log does not name a race.</p>
+          <svg class="spark" viewBox="0 0 120 40" role="img" aria-label="Naufal Jamal 2.4 km times falling from 15:00 to 13:15 across four attempts.">
+            <polyline fill="none" stroke="#ffb4a8" stroke-width="2.5" points="4,34 42,16 80,12 116,6" />
+            <circle cx="4" cy="34" r="2.4" fill="#ffb4a8" />
+            <circle cx="42" cy="16" r="2.4" fill="#ffb4a8" />
+            <circle cx="80" cy="12" r="2.4" fill="#ffb4a8" />
+            <circle cx="116" cy="6" r="2.4" fill="#fffdfb" />
+          </svg>
+        </article>
+
+        <div class="grid">
           <article class="card">
-            <h3>Paces from where you are</h3>
-            <p>Week one is a time trial. Training paces are set from that result, then revisited as completed runs come in.</p>
+            <p class="who">Afiq Zaid</p>
+            <p class="event">2.4 km · IPPT</p>
+            <p class="times">11:08 → 9:29</p>
+            <p class="gain">−1:39 · 14.8%</p>
+            <p class="meta">18 Jul 2023 to 11 Aug 2026. The log reads 11:08, 10:27, 10:01, 9:29.</p>
+            <span class="tag">IPPT</span>
           </article>
           <article class="card">
-            <h3>The week, already written</h3>
-            <p>A structured plan sits on your Final Surge calendar, on the web and in the mobile app, so you can see the next run before you start.</p>
+            <p class="who">Gregory Chia</p>
+            <p class="event">Half marathon</p>
+            <p class="times">1:55:52 → 1:30:09</p>
+            <p class="gain">−25:43 · 22.2%</p>
+            <p class="meta">Time trial on 9 May 2021, then the 2XU Half Marathon on 21 Apr 2024.</p>
+            <span class="tag">Time trial → race</span>
           </article>
           <article class="card">
-            <h3>A pace zone on each workout</h3>
-            <p>Every workout names a target zone: Easy, Marathon, Threshold, Interval, or Repetition.</p>
+            <p class="who">Gregory Chia</p>
+            <p class="event">5 km</p>
+            <p class="times">29:01 → 19:03</p>
+            <p class="gain">−9:58 · 34.3%</p>
+            <p class="meta">29 Mar 2019 to a 5000 m race in the week of 23 May 2022.</p>
+            <span class="tag">Race</span>
           </article>
           <article class="card">
-            <h3>Your watch sends the run back</h3>
-            <p>Workouts sync to Garmin, COROS, Apple Watch, Suunto or Amazfit. Completed runs come back for the coach to review.</p>
+            <p class="who">Rusyaidi Haziq</p>
+            <p class="event">Half marathon</p>
+            <p class="times">2:26:39 → 2:01:07</p>
+            <p class="gain">−25:32 · 17.4%</p>
+            <p class="meta">21 Apr 2024 to the Sabah Half Marathon on 11 May 2025.</p>
+            <span class="tag">Race</span>
           </article>
+          <article class="card">
+            <p class="who">Naufal Jamal</p>
+            <p class="event">5 km</p>
+            <p class="times">35:36 → 30:04</p>
+            <p class="gain">−5:32 · 15.5%</p>
+            <p class="meta">18 Nov 2024 to a 5 km time trial on 23 Nov 2026.</p>
+            <span class="tag">Time trial</span>
+          </article>
+          <article class="card">
+            <p class="who">Afiq Zaid</p>
+            <p class="event">10 km</p>
+            <p class="times">53:21 → 48:58</p>
+            <p class="gain">−4:23 · 8.2%</p>
+            <p class="meta">24 Mar 2024 to the Garmin Run on 13 Oct 2024.</p>
+            <span class="tag">Race</span>
+          </article>
+          <article class="card">
+            <p class="who">Rusyaidi Haziq</p>
+            <p class="event">Marathon</p>
+            <p class="times">4:51:47 → 4:38:18</p>
+            <p class="gain">−13:29 · 4.6%</p>
+            <p class="meta">Standard Chartered Marathon, 1 Dec 2024, to the Sydney full marathon, 30 Aug 2026.</p>
+            <span class="tag">Race</span>
+          </article>
+          <article class="card">
+            <p class="who">Afiq Zaid</p>
+            <p class="event">Half marathon</p>
+            <p class="times">1:57:51 → 1:52:24</p>
+            <p class="gain">−5:27 · 4.6%</p>
+            <p class="meta">2XU Half Marathon, 21 Apr 2024, to the Sabah Half Marathon, 11 May 2025.</p>
+            <span class="tag">Race</span>
+          </article>
+        </div>
+        <p class="fine" style="margin-top:1rem">Your next block can start the same way: a time trial, then a plan. <a href="#plans">See pricing</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="coach" aria-labelledby="coach-title">
+      <div class="wrap">
+        <p class="eyebrow">Coach Ha.pace</p>
+        <h2 id="coach-title">A sprinter who kept the stopwatch.</h2>
+        <p class="intro">No portrait. The record is the appointments, the meets, and the athletes' clocks.</p>
+        <div class="timeline">
+          <article class="beat">
+            <time datetime="2006">2006</time>
+            <div>
+              <h3>Sprints</h3>
+              <p>Vice-captain of the Nanyang Polytechnic sprints team. 100 m personal best 11.85 seconds. Represented Home Team Eastern Sector, Bedok Police Division, Marine Parade NPC and TRACOM at athletics meets.</p>
+            </div>
+          </article>
+          <article class="beat">
+            <time datetime="2010">2010</time>
+            <div>
+              <h3>Youth coach</h3>
+              <p>Singapore Athletics youth coach, 2010–12. First youth coach at the Athletics Satellite Centre.</p>
+            </div>
+          </article>
+          <article class="beat">
+            <time datetime="2014">2014</time>
+            <div>
+              <h3>College track</h3>
+              <p>Lecturer and track and field in-charge at ITE College Central, 2014–17. Overall college champion at ITESC 2014.</p>
+            </div>
+          </article>
+          <article class="beat">
+            <time datetime="2016">2016</time>
+            <div>
+              <h3>National coach</h3>
+              <p>National coach for the Singapore Disability Sports Council at the 2016 IPC Athletics Grand Prix in Italy. Under-18 champions coached the same year, including the boys' under-18 200 m championship record and the 400 m title.</p>
+            </div>
+          </article>
+          <article class="beat">
+            <time datetime="2017">2017</time>
+            <div>
+              <h3>Schools, then remote plans</h3>
+              <p>Since 2017, coaching posts have included Admiralty Secondary School, Raffles Girls' School, Anglo-Chinese School (Primary) and ITE College East. Today the running plans are remote, written on Final Surge, and reviewed from the runs that upload.</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 style="margin-top:1.6rem">Coaching highlights</h3>
+        <div class="highlights">
+          <p class="pill">ITESC 2014 · overall college champion</p>
+          <p class="pill">2016 · IPC Athletics Grand Prix, Italy</p>
+          <p class="pill">2016 · under-18 200 m championship record</p>
+          <p class="pill">2016 · under-18 400 m title</p>
+          <p class="pill">2010–12 · first youth coach, Athletics Satellite Centre</p>
         </div>
       </div>
     </section>
 
-    <section id="who" aria-labelledby="who-title">
+    <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <h2 id="who-title">Who it's for</h2>
-        <p class="intro">Remote coaching for runners in and around Singapore who want the week planned, from a first structured block through the marathon.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>New to a plan</h3>
-            <p>You can already run, and you want someone to decide the next workout instead of guessing.</p>
-          </article>
-          <article class="card">
-            <h3>A race on the calendar</h3>
-            <p>Plans cover 800 m, 2.4 km, 5 km, 10 km, the half marathon, and the marathon.</p>
-          </article>
-          <article class="card">
-            <h3>Busy working adults</h3>
-            <p>The plan lives on your phone. You fit the runs around work, and you message the coach on the workout itself.</p>
-          </article>
-          <article class="card">
-            <h3>You train where you are</h3>
-            <p>There is no meeting point. You run on your own route, and the completed workout is what the coach sees.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">How it works</h2>
-        <p class="intro">Choose a plan and pay. The Final Surge invite follows, then your watch, then the time-trial week. Questions can go to <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
+        <p class="eyebrow">Final Surge</p>
+        <h2 id="how-title">How a plan gets onto the watch.</h2>
+        <p class="intro">Choose a distance, pay, then the calendar. Questions can go to <a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a>.</p>
         <ol class="steps">
-          <li class="step">
-            <span class="num">1</span>
-            <div>
-              <h3>Choose a plan</h3>
-              <p>Pick the distance you are training for. Founding prices are listed below, with the standard price there if those spots are gone.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="num">2</span>
-            <div>
-              <h3>Pay</h3>
-              <p>Checkout takes card, Apple Pay, Google Pay or PayNow. One payment covers the whole plan. Stripe emails your receipt.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="num">3</span>
-            <div>
-              <h3>Final Surge invite within 24 hours</h3>
-              <p>A coaching invite arrives at the email you paid with. The athlete account is free, on the web and in the mobile app. Use that same email when you create it.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="num">4</span>
-            <div>
-              <h3>Connect your watch</h3>
-              <p>Link Garmin, COROS, Apple Watch, Suunto or Amazfit. Planned workouts go to the watch, and completed runs come back to Final Surge.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="num">5</span>
-            <div>
-              <h3>Time-trial week</h3>
-              <p>The first week is a few easy runs and one time trial. Training paces are set from that effort, and each workout uses a zone: Easy, Marathon, Threshold, Interval or Repetition.</p>
-            </div>
-          </li>
+          <li class="step"><span class="num">01</span><div><h3>Choose a plan</h3><p>Pick the distance. Founding prices are below, with the standard price if those spots are gone.</p></div></li>
+          <li class="step"><span class="num">02</span><div><h3>Pay</h3><p>Checkout takes card, Apple Pay, Google Pay or PayNow. One payment covers the whole plan. Stripe emails the receipt.</p></div></li>
+          <li class="step"><span class="num">03</span><div><h3>Final Surge invite within 24 hours</h3><p>The invite arrives at the email used to pay. The athlete account is free, on the web and in the mobile app. Use that same email.</p></div></li>
+          <li class="step"><span class="num">04</span><div><h3>Connect the watch</h3><p>Link Garmin, COROS, Apple Watch, Suunto or Amazfit. Planned workouts go to the watch. Completed runs come back.</p></div></li>
+          <li class="step"><span class="num">05</span><div><h3>Time-trial week</h3><p>The first week is a few easy runs and one time trial. Each later workout uses a zone: Easy, Marathon, Threshold, Interval or Repetition.</p></div></li>
         </ol>
       </div>
     </section>
 
-    <section id="plans" aria-labelledby="plans-title">
+    <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="wrap">
         <h2 id="plans-title">Simple, upfront pricing</h2>
         <p class="intro">One payment covers your whole plan: the time-trial week, personal training paces, every workout on your Final Surge calendar and synced to your watch, and coach feedback on every run.</p>
@@ -611,36 +641,27 @@
       </div>
     </section>
 
-    <section id="credentials" aria-labelledby="credentials-title">
+    <section class="section" id="credentials" aria-labelledby="credentials-title">
       <div class="wrap">
         <h2 id="credentials-title">Credentials</h2>
-        <p class="intro">Coach Ha.pace is based in Singapore. Coaching since 2010.</p>
-        <div class="cred-grid">
-          <article class="cred">
-            <strong>BSc Exercise &amp; Sports Science</strong>
-            <p>Edith Cowan University.</p>
-          </article>
-          <article class="cred">
-            <strong>World Athletics Level II Coach</strong>
-            <p>Level II coaching qualification.</p>
-          </article>
+        <p class="intro">Based in Singapore. Coaching since 2010.</p>
+        <div class="badges">
+          <p class="badge"><strong>BSc Exercise &amp; Sports Science</strong><br>Edith Cowan University</p>
+          <p class="badge"><strong>World Athletics Level II Coach</strong><br>Level II coaching qualification</p>
+          <p class="badge">Diploma in Sport &amp; Wellness Management, Nanyang Polytechnic</p>
+          <p class="badge">IAAF CECS Level I Youth Coach (World Athletics)</p>
+          <p class="badge">Fundamentals of Coaching Track and Field (USATF &amp; NFHS)</p>
+          <p class="badge">NCAP Integrated Level One, Track &amp; Field (Sport Singapore)</p>
+          <p class="badge">NCAP Theory Level 1 (Sport Singapore)</p>
+          <p class="badge">Youth Sports Coaches Training Programme (Sport Singapore)</p>
+          <p class="badge">Basic Exercise Course (Sport Singapore)</p>
+          <p class="badge">SEL &amp; Pedagogical Skills Training (CCAB/MOE)</p>
+          <p class="badge">Risk Assessment Management Level 2 (Sport Singapore)</p>
         </div>
-        <h3>Also held</h3>
-        <ul class="cert-list">
-          <li>Diploma in Sport &amp; Wellness Management (Nanyang Polytechnic)</li>
-          <li>IAAF CECS Level I Youth Coach (World Athletics)</li>
-          <li>Fundamentals of Coaching Track and Field Certificate (USATF &amp; NFHS)</li>
-          <li>National Coaching Accreditation Programme Integrated Level One [Track &amp; Field] (Sport Singapore)</li>
-          <li>NCAP Theory Level 1 Certificate (Sport Singapore)</li>
-          <li>Youth Sports Coaches Training Programme (Sport Singapore)</li>
-          <li>Basic Exercise Course (Sport Singapore)</li>
-          <li>Social &amp; Emotional Learning (SEL) &amp; Pedagogical Skills Training (CCAB/MOE)</li>
-          <li>Risk Assessment Management Level 2 (Sport Singapore)</li>
-        </ul>
       </div>
     </section>
 
-    <section id="faq" aria-labelledby="faq-title">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <h2 id="faq-title">Questions</h2>
         <div class="faq">
@@ -650,7 +671,7 @@
           </details>
           <details>
             <summary>What is Final Surge, and do I pay for it?</summary>
-            <p>Final Surge is the calendar the plan is written on. The athlete account is free, on the web and in the mobile app. Coaching prices are in the pricing section above.</p>
+            <p>Final Surge is the calendar the plan is written on. The athlete account is free, on the web and in the mobile app. Coaching prices are in the pricing section.</p>
           </details>
           <details>
             <summary>How are my paces decided?</summary>
@@ -672,10 +693,10 @@
       </div>
     </section>
 
-    <section aria-labelledby="start-title">
+    <section class="section" aria-labelledby="start-title">
       <div class="wrap">
         <div class="close">
-          <p class="eyebrow" style="color:#b7d8cc">Start when you are ready</p>
+          <p class="eyebrow">When you are ready</p>
           <h2 id="start-title">Choose a plan and pay.</h2>
           <p class="lede">After checkout, the Final Surge invite arrives within 24 hours. Then you connect your watch and start the time-trial week.</p>
           <div class="actions">
@@ -696,7 +717,7 @@
       <div>
         <strong>Contact</strong>
         <ul>
-          <li><a href="mailto:coach.hafiz@gmail.com?subject=Start%20coaching">coach.hafiz@gmail.com</a></li>
+          <li><a href="mailto:coach.hafiz@gmail.com">coach.hafiz@gmail.com</a></li>
           <li><a href="https://wa.me/6597998766" target="_blank" rel="noopener noreferrer">WhatsApp +65 9799 8766<span class="sr"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
