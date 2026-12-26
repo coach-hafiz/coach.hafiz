@@ -7,18 +7,22 @@ const {
   verifyOnboardHmac,
   applyClawback,
   isTrainingPlanPaymentLink,
-  isExcludedPaymentLink
+  isExcludedPaymentLink,
+  isConnectedAccountReady,
+  ensureAffiliateReadyForPayout
 } = require("../lib/referral");
 
 let passed = 0;
 
-function test(name, fn) {
-  fn();
+async function test(name, fn) {
+  await fn();
   passed += 1;
   console.log("ok  " + name);
 }
 
-test("commission math is 19% of gross, rounded to the nearest cent", function () {
+async function run() {
+
+await test("commission math is 19% of gross, rounded to the nearest cent", function () {
   assert.strictEqual(commissionAmountCents(39900), 7581);
   assert.strictEqual(commissionAmountCents(32900), 6251);
   assert.strictEqual(commissionAmountCents(25900), 4921);
@@ -27,19 +31,19 @@ test("commission math is 19% of gross, rounded to the nearest cent", function ()
   assert.strictEqual(Math.round(39900 * 1900 / 10000), 7581);
 });
 
-test("remaining commission follows a proportional refund", function () {
+await test("remaining commission follows a proportional refund", function () {
   assert.strictEqual(remainingCommissionCents(39900, 0), 7581);
   assert.strictEqual(remainingCommissionCents(39900, 39900), 0);
   assert.strictEqual(remainingCommissionCents(39900, 19950), 3791);
 });
 
-test("self-referral blocking is case-insensitive", function () {
+await test("self-referral blocking is case-insensitive", function () {
   assert.strictEqual(isSelfReferral("Athlete@Example.com", "athlete@example.com"), true);
   assert.strictEqual(isSelfReferral("buyer@example.com", "athlete@example.com"), false);
   assert.strictEqual(isSelfReferral("", "athlete@example.com"), false);
 });
 
-test("HMAC verification accepts the signed code and rejects tampering", function () {
+await test("HMAC verification accepts the signed code and rejects tampering", function () {
   const secret = "test-cron-secret";
   const token = hmacForCode("afiq", secret);
   assert.strictEqual(token, hmacForCode("AFIQ", secret));
@@ -51,7 +55,7 @@ test("HMAC verification accepts the signed code and rejects tampering", function
   assert.strictEqual(verifyOnboardHmac("AFIQ", "", secret), false);
 });
 
-test("clawback is deducted before the net transfer", function () {
+await test("clawback is deducted before the net transfer", function () {
   assert.deepStrictEqual(applyClawback(7581, 1000), {
     clawbackAppliedCents: 1000,
     netTransferCents: 6581,
@@ -69,7 +73,7 @@ test("clawback is deducted before the net transfer", function () {
   });
 });
 
-test("training plan payment links are accepted and monthly or test links are skipped", function () {
+await test("training plan payment links are accepted and monthly or test links are skipped", function () {
   assert.strictEqual(isTrainingPlanPaymentLink({
     id: "plink_1UmrrwLwhpmyqEB8SX5irspI",
     url: "https://buy.stripe.com/aFabJ298vch32FmdvzfQI02"
@@ -89,4 +93,77 @@ test("training plan payment links are accepted and monthly or test links are ski
   }), false);
 });
 
+await test("live Stripe account status marks Express onboarding complete and ready to pay", async function () {
+  assert.strictEqual(isConnectedAccountReady({
+    capabilities: { transfers: "active" },
+    payouts_enabled: true
+  }), true);
+  assert.strictEqual(isConnectedAccountReady({
+    capabilities: { transfers: "pending" },
+    payouts_enabled: true
+  }), false);
+  assert.strictEqual(isConnectedAccountReady({
+    capabilities: { transfers: "active" },
+    payouts_enabled: false
+  }), false);
+
+  const updates = [];
+  const retrieves = [];
+  const stripe = {
+    accounts: {
+      retrieve: async function (accountId) {
+        retrieves.push(accountId);
+        return {
+          id: accountId,
+          capabilities: { transfers: "active" },
+          payouts_enabled: true
+        };
+      }
+    }
+  };
+  const affiliate = {
+    code: "AFIQ",
+    active: true,
+    stripe_account_id: "acct_express_ready",
+    onboarding_complete: false
+  };
+
+  const ready = await ensureAffiliateReadyForPayout(stripe, affiliate, async function (code, patch) {
+    updates.push({ code, patch });
+  });
+  assert.deepStrictEqual(retrieves, ["acct_express_ready"]);
+  assert.deepStrictEqual(updates, [{ code: "AFIQ", patch: { onboarding_complete: true } }]);
+  assert.strictEqual(ready.ready, true);
+  assert.strictEqual(ready.refreshed, true);
+  assert.strictEqual(ready.affiliate.onboarding_complete, true);
+
+  const incomplete = await ensureAffiliateReadyForPayout({
+    accounts: {
+      retrieve: async function () {
+        return { capabilities: { transfers: "inactive" }, payouts_enabled: false };
+      }
+    }
+  }, affiliate, async function () {
+    throw new Error("should not update incomplete onboarding");
+  });
+  assert.strictEqual(incomplete.ready, false);
+  assert.strictEqual(incomplete.refreshed, false);
+
+  const alreadyComplete = await ensureAffiliateReadyForPayout({
+    accounts: {
+      retrieve: async function () {
+        throw new Error("should not retrieve when onboarding_complete is already true");
+      }
+    }
+  }, Object.assign({}, affiliate, { onboarding_complete: true }));
+  assert.strictEqual(alreadyComplete.ready, true);
+  assert.strictEqual(alreadyComplete.refreshed, false);
+});
+
 console.log("\n" + passed + " tests passed");
+}
+
+run().catch(function (err) {
+  console.error(err);
+  process.exit(1);
+});

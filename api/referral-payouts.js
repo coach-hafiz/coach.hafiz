@@ -1,14 +1,18 @@
-const { applyClawback, sendJson, bearerAuthorized } = require("../lib/referral");
+const { applyClawback, sendJson, bearerAuthorized, ensureAffiliateReadyForPayout } = require("../lib/referral");
 const { listDueCommissions, updateAffiliate, updateCommission, getAffiliateByCode } = require("../lib/supabase");
 const { getStripe } = require("../lib/stripe-client");
 
 async function payOne(stripe, commission) {
   const affiliate = commission.referral_affiliates || await getAffiliateByCode(commission.affiliate_code);
-  if (!affiliate || !affiliate.active || !affiliate.stripe_account_id || !affiliate.onboarding_complete) {
+  const readiness = await ensureAffiliateReadyForPayout(stripe, affiliate, updateAffiliate);
+  if (!readiness.ready) {
     return { id: commission.id, skipped: "affiliate_not_ready" };
   }
 
-  const freshAffiliate = await getAffiliateByCode(affiliate.code);
+  const freshAffiliate = await getAffiliateByCode(readiness.affiliate.code);
+  if (!freshAffiliate || !freshAffiliate.active || !freshAffiliate.stripe_account_id) {
+    return { id: commission.id, skipped: "affiliate_not_ready" };
+  }
   const clawback = applyClawback(commission.commission_amount_cents, freshAffiliate.clawback_balance_cents);
   let transferId = null;
 
