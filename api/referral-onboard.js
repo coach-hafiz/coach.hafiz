@@ -26,7 +26,7 @@ module.exports = async function handler(req, res) {
   const query = parseQuery(req);
   const code = normalizeCode(query.code);
   const token = String(query.t || "");
-  if (!process.env.CRON_SECRET || !process.env.STRIPE_SECRET_KEY || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!process.env.CRON_SECRET || !process.env.STRIPE_SECRET_KEY || !process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
     return sendText(res, 503, "Referral onboarding is not connected yet.");
   }
   if (!code || !isValidCodeFormat(code) || !verifyOnboardHmac(code, token, process.env.CRON_SECRET)) {

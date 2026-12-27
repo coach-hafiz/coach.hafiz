@@ -45,7 +45,7 @@ async function payOne(stripe, commission) {
     net_transfer_cents: clawback.netTransferCents,
     stripe_transfer_id: transferId,
     transferred_at: new Date().toISOString()
-  }, "&status=eq.pending");
+  }, "pending");
 
   if (!updated) return { id: commission.id, skipped: "already_processed" };
   return {
@@ -69,7 +69,7 @@ module.exports = async function handler(req, res) {
   if (!bearerAuthorized(req, process.env.CRON_SECRET)) {
     return sendJson(res, 401, { error: "Unauthorized." });
   }
-  if (!process.env.STRIPE_SECRET_KEY || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!process.env.STRIPE_SECRET_KEY || !process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
     return sendJson(res, 503, { error: "Payouts are not connected yet." });
   }
 

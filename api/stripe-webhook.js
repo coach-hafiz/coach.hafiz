@@ -176,7 +176,7 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 405, { error: "Use POST." });
   }
 
-  if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET || !process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY || !process.env.CRON_SECRET) {
     return sendJson(res, 503, { error: "Webhook is not connected yet." });
   }
 

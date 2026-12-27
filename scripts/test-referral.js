@@ -11,6 +11,12 @@ const {
   isConnectedAccountReady,
   ensureAffiliateReadyForPayout
 } = require("../lib/referral");
+const {
+  getAffiliateByCode,
+  insertCommission,
+  updateCommission,
+  listDueCommissions
+} = require("../lib/supabase");
 
 let passed = 0;
 
@@ -158,6 +164,78 @@ await test("live Stripe account status marks Express onboarding complete and rea
   }, Object.assign({}, affiliate, { onboarding_complete: true }));
   assert.strictEqual(alreadyComplete.ready, true);
   assert.strictEqual(alreadyComplete.refreshed, false);
+});
+
+await test("server RPCs use the anon key and treat an empty insert result as a duplicate", async function () {
+  const previous = {
+    SUPABASE_URL: process.env.SUPABASE_URL,
+    SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
+    CRON_SECRET: process.env.CRON_SECRET,
+    fetch: global.fetch
+  };
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_ANON_KEY = "anon-test-key";
+  process.env.CRON_SECRET = "cron-test-secret";
+
+  const calls = [];
+  global.fetch = async function (url, options) {
+    const body = JSON.parse(options.body);
+    calls.push({ url: String(url), headers: options.headers, body: body });
+    if (String(url).endsWith("/rpc/referral_insert_commission")) {
+      return { ok: true, status: 200, text: async function () { return "[]"; } };
+    }
+    if (String(url).endsWith("/rpc/referral_get_affiliate_by_code")) {
+      return {
+        ok: true,
+        status: 200,
+        text: async function () {
+          return JSON.stringify([{ code: "AFIQ", active: true }]);
+        }
+      };
+    }
+    if (String(url).endsWith("/rpc/referral_update_commission")) {
+      return { ok: true, status: 200, text: async function () { return "[]"; } };
+    }
+    if (String(url).endsWith("/rpc/referral_list_due_commissions")) {
+      return {
+        ok: true,
+        status: 200,
+        text: async function () {
+          return JSON.stringify([{ id: "c1", referral_affiliates: { code: "AFIQ" } }]);
+        }
+      };
+    }
+    return { ok: false, status: 500, text: async function () { return "{}"; } };
+  };
+
+  try {
+    const affiliate = await getAffiliateByCode("afiq");
+    assert.strictEqual(affiliate.code, "AFIQ");
+    const inserted = await insertCommission({ stripe_checkout_session_id: "cs_test" });
+    assert.strictEqual(inserted.duplicate, true);
+    assert.strictEqual(inserted.row, null);
+    const updated = await updateCommission("commission-id", { status: "transferred" }, "pending");
+    assert.strictEqual(updated, null);
+    const due = await listDueCommissions("2026-12-27T00:00:00.000Z");
+    assert.strictEqual(due[0].referral_affiliates.code, "AFIQ");
+
+    assert.strictEqual(calls[0].url, "https://example.supabase.co/rest/v1/rpc/referral_get_affiliate_by_code");
+    assert.strictEqual(calls[0].headers.apikey, "anon-test-key");
+    assert.strictEqual(calls[0].headers.Authorization, "Bearer anon-test-key");
+    assert.strictEqual(calls[0].body.p_secret, "cron-test-secret");
+    assert.strictEqual(calls[0].body.p_code, "afiq");
+    assert.strictEqual(calls[1].body.p_row.stripe_checkout_session_id, "cs_test");
+    assert.strictEqual(calls[2].body.p_require_status, "pending");
+    assert.strictEqual(calls[3].body.p_now, "2026-12-27T00:00:00.000Z");
+  } finally {
+    global.fetch = previous.fetch;
+    if (previous.SUPABASE_URL == null) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previous.SUPABASE_URL;
+    if (previous.SUPABASE_ANON_KEY == null) delete process.env.SUPABASE_ANON_KEY;
+    else process.env.SUPABASE_ANON_KEY = previous.SUPABASE_ANON_KEY;
+    if (previous.CRON_SECRET == null) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = previous.CRON_SECRET;
+  }
 });
 
 console.log("\n" + passed + " tests passed");
