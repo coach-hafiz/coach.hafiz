@@ -1,6 +1,13 @@
 {
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node scripts/test-referral.js"
+  },
   "dependencies": {
-    "busboy": "1.6.0"
+    "busboy": "1.6.0",
+    "stripe": "23.4.0"
   }
 }

@@ -97,6 +97,7 @@
       font-weight: 700;
     }
     .btn:hover { background: var(--crimson-deep); color: var(--white); }
+    button.btn { border: 0; cursor: pointer; font: inherit; }
     .btn-ghost {
       background: transparent;
       color: var(--ink);
@@ -270,6 +271,49 @@
       margin: 0 0 1rem;
       font-weight: 700;
     }
+    .notice {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--crimson);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0 0;
+    }
+    .notice[hidden], .referral-status[hidden] { display: none; }
+    .referral {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.05rem 1.1rem;
+      margin: 0 0 1rem;
+    }
+    .referral label {
+      display: block;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .referral-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.55rem;
+    }
+    .referral input {
+      flex: 1 1 12rem;
+      min-height: 48px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.55rem 1rem;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    .referral .btn { min-width: 7.5rem; }
+    @media (max-width: 719px) {
+      .referral .btn { width: 100%; }
+    }
+    .referral-status { margin-top: 0.55rem; color: var(--muted); }
+    .referral-status.ok { color: var(--crimson); font-weight: 700; }
     .plans { display: grid; gap: 0.85rem; }
     .plan {
       background: var(--white);
@@ -361,6 +405,9 @@
   </header>
 
   <main id="main">
+    <div class="wrap">
+      <p class="notice" id="onboarding-banner" hidden>Stripe payout setup is complete. Thank you.</p>
+    </div>
     <div class="hero">
       <div class="wrap">
         <p class="eyebrow">Remote distance coaching · Singapore</p>
@@ -538,6 +585,14 @@
       <div class="wrap">
         <h2 id="plans-title">Simple, upfront pricing</h2>
         <p class="intro">One payment covers your whole plan: the time-trial week, personal training paces, every workout on your Final Surge calendar and synced to your watch, and coach feedback on every run. New runners start with one of these plans. Monthly coaching, below, is only for athletes who have finished a plan.</p>
+        <form class="referral" id="referral-form" novalidate>
+          <label for="referral-code">Have a referral code?</label>
+          <div class="referral-row">
+            <input id="referral-code" name="referral-code" type="text" maxlength="40" autocomplete="off" spellcheck="false" inputmode="text" placeholder="Optional" />
+            <button class="btn" type="submit">Apply</button>
+          </div>
+          <p class="referral-status" id="referral-status" hidden></p>
+        </form>
         <p class="banner">Founding athlete price: first 5 athletes or until 31 Mar 2027.</p>
         <div class="plans">
           <article class="plan">
@@ -546,8 +601,8 @@
             <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$549</s> <strong class="now"><span class="sr">Founding price </span>S$399</strong></p>
             <p class="perweek">about S$16/week</p>
             <p>Speed and speed endurance for a faster 800 m.</p>
-            <a class="btn" href="https://buy.stripe.com/aFabJ298vch32FmdvzfQI02">Start with this plan</a>
-            <a class="std" href="https://buy.stripe.com/aFa14o1G3gxjeo49fjfQI01">Standard price, S$549</a>
+            <a class="btn" data-plan-checkout href="https://buy.stripe.com/aFabJ298vch32FmdvzfQI02">Start with this plan</a>
+            <a class="std" data-plan-checkout href="https://buy.stripe.com/aFa14o1G3gxjeo49fjfQI01">Standard price, S$549</a>
           </article>
           <article class="plan">
             <h3>2.4 km</h3>
@@ -555,8 +610,8 @@
             <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$449</s> <strong class="now"><span class="sr">Founding price </span>S$329</strong></p>
             <p class="perweek">about S$13/week</p>
             <p>Built for IPPT and NAPFA. Run your best 2.4 km.</p>
-            <a class="btn" href="https://buy.stripe.com/9B628sbgD94R4Nu8bffQI04">Start with this plan</a>
-            <a class="std" href="https://buy.stripe.com/cNi28sacz0yleo40INfQI03">Standard price, S$449</a>
+            <a class="btn" data-plan-checkout href="https://buy.stripe.com/9B628sbgD94R4Nu8bffQI04">Start with this plan</a>
+            <a class="std" data-plan-checkout href="https://buy.stripe.com/cNi28sacz0yleo40INfQI03">Standard price, S$449</a>
           </article>
           <article class="plan">
             <h3>5 km</h3>
@@ -564,8 +619,8 @@
             <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$499</s> <strong class="now"><span class="sr">Founding price </span>S$369</strong></p>
             <p class="perweek">about S$16/week</p>
             <p>Base building, then sharpening for a 5 km PB.</p>
-            <a class="btn" href="https://buy.stripe.com/9B614ofwTa8V4Nu8bffQI06">Start with this plan</a>
-            <a class="std" href="https://buy.stripe.com/cNicN6bgD3KxcfW8bffQI05">Standard price, S$499</a>
+            <a class="btn" data-plan-checkout href="https://buy.stripe.com/9B614ofwTa8V4Nu8bffQI06">Start with this plan</a>
+            <a class="std" data-plan-checkout href="https://buy.stripe.com/cNicN6bgD3KxcfW8bffQI05">Standard price, S$499</a>
           </article>
           <article class="plan">
             <h3>10 km</h3>
@@ -573,8 +628,8 @@
             <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$499</s> <strong class="now"><span class="sr">Founding price </span>S$369</strong></p>
             <p class="perweek">about S$16/week</p>
             <p>Base building, then threshold work for your 10 km.</p>
-            <a class="btn" href="https://buy.stripe.com/9B600kesP3KxbbSajnfQI08">Start with this plan</a>
-            <a class="std" href="https://buy.stripe.com/aFa14o5Wjftf0xe0INfQI07">Standard price, S$499</a>
+            <a class="btn" data-plan-checkout href="https://buy.stripe.com/9B600kesP3KxbbSajnfQI08">Start with this plan</a>
+            <a class="std" data-plan-checkout href="https://buy.stripe.com/aFa14o5Wjftf0xe0INfQI07">Standard price, S$499</a>
           </article>
           <article class="plan">
             <h3>Half marathon</h3>
@@ -582,8 +637,8 @@
             <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$349</s> <strong class="now"><span class="sr">Founding price </span>S$259</strong></p>
             <p class="perweek">about S$19/week</p>
             <p>Focused block for a strong 21.1 km.</p>
-            <a class="btn" href="https://buy.stripe.com/9B66oIesPgxj5RygHLfQI0a">Start with this plan</a>
-            <a class="std" href="https://buy.stripe.com/8x28wQ3Ob6WJ7ZGdvzfQI09">Standard price, S$349</a>
+            <a class="btn" data-plan-checkout href="https://buy.stripe.com/9B66oIesPgxj5RygHLfQI0a">Start with this plan</a>
+            <a class="std" data-plan-checkout href="https://buy.stripe.com/8x28wQ3Ob6WJ7ZGdvzfQI09">Standard price, S$349</a>
           </article>
           <article class="plan">
             <h3>Marathon — Novice</h3>
@@ -591,8 +646,8 @@
             <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$449</s> <strong class="now"><span class="sr">Founding price </span>S$329</strong></p>
             <p class="perweek">about S$17/week</p>
             <p>Your first 42.2 km, finished strong.</p>
-            <a class="btn" href="https://buy.stripe.com/aFa9AU0BZ6WJfs877bfQI0c">Start with this plan</a>
-            <a class="std" href="https://buy.stripe.com/fZueVe0BZgxj5Ry4Z3fQI0b">Standard price, S$449</a>
+            <a class="btn" data-plan-checkout href="https://buy.stripe.com/aFa9AU0BZ6WJfs877bfQI0c">Start with this plan</a>
+            <a class="std" data-plan-checkout href="https://buy.stripe.com/fZueVe0BZgxj5Ry4Z3fQI0b">Standard price, S$449</a>
           </article>
           <article class="plan">
             <h3>Marathon — Advanced (2Q)</h3>
@@ -600,8 +655,8 @@
             <p class="price-row"><s class="was"><span class="sr">Standard price </span>S$479</s> <strong class="now"><span class="sr">Founding price </span>S$359</strong></p>
             <p class="perweek">about S$19/week</p>
             <p>Two quality sessions a week for a marathon PB.</p>
-            <a class="btn" href="https://buy.stripe.com/bJe14o4Sf3Kx93K0INfQI0e">Start with this plan</a>
-            <a class="std" href="https://buy.stripe.com/14A8wQdoLbcZ4NucrvfQI0d">Standard price, S$479</a>
+            <a class="btn" data-plan-checkout href="https://buy.stripe.com/bJe14o4Sf3Kx93K0INfQI0e">Start with this plan</a>
+            <a class="std" data-plan-checkout href="https://buy.stripe.com/14A8wQdoLbcZ4NucrvfQI0d">Standard price, S$479</a>
           </article>
         </div>
         <p class="includes"><strong>Every plan includes:</strong> time-trial week · personal pace zones · full plan on your Final Surge calendar · workouts synced to Garmin, COROS, Apple Watch, Suunto or Amazfit · coach feedback on every workout · remote coaching from anywhere.</p>
@@ -723,5 +778,107 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var STORAGE_KEY = "chp_referral_code";
+      var form = document.getElementById("referral-form");
+      var input = document.getElementById("referral-code");
+      var statusEl = document.getElementById("referral-status");
+      var onboardBanner = document.getElementById("onboarding-banner");
+      var planLinks = Array.prototype.slice.call(document.querySelectorAll("a[data-plan-checkout]"));
+      var monthlyHref = "https://buy.stripe.com/dRm9AUfwT6WJfs8crvfQI0f";
+      var activeCode = "";
+
+      planLinks.forEach(function (link) {
+        link.setAttribute("data-base-href", link.getAttribute("href"));
+      });
+
+      function setStatus(message, ok) {
+        if (!message) {
+          statusEl.hidden = true;
+          statusEl.textContent = "";
+          statusEl.classList.remove("ok");
+          return;
+        }
+        statusEl.hidden = false;
+        statusEl.textContent = message;
+        statusEl.classList.toggle("ok", Boolean(ok));
+      }
+
+      function applyCodeToLinks(code) {
+        planLinks.forEach(function (link) {
+          var base = link.getAttribute("data-base-href") || link.getAttribute("href");
+          if (!code) {
+            link.setAttribute("href", base);
+            return;
+          }
+          var url = new URL(base);
+          url.searchParams.set("client_reference_id", code);
+          link.setAttribute("href", url.toString());
+        });
+        var monthly = document.querySelector('a[href="' + monthlyHref + '"], a[href^="' + monthlyHref + '"]');
+        if (monthly) monthly.setAttribute("href", monthlyHref);
+      }
+
+      function persist(code) {
+        try {
+          if (code) sessionStorage.setItem(STORAGE_KEY, code);
+          else sessionStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+      }
+
+      function readStored() {
+        try { return sessionStorage.getItem(STORAGE_KEY) || ""; }
+        catch (err) { return ""; }
+      }
+
+      function validate(code, fromSubmit) {
+        var trimmed = String(code || "").trim();
+        if (!trimmed) {
+          activeCode = "";
+          persist("");
+          applyCodeToLinks("");
+          setStatus("", false);
+          return Promise.resolve();
+        }
+        return fetch("/api/validate-referral?code=" + encodeURIComponent(trimmed))
+          .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
+          .then(function (result) {
+            if (result.body && result.body.valid && result.body.code) {
+              activeCode = result.body.code;
+              input.value = activeCode;
+              persist(activeCode);
+              applyCodeToLinks(activeCode);
+              setStatus("Referral code " + activeCode + " applied", true);
+              return;
+            }
+            activeCode = "";
+            persist("");
+            applyCodeToLinks("");
+            if (fromSubmit || trimmed) setStatus("That referral code is not valid.", false);
+          })
+          .catch(function () {
+            if (fromSubmit) setStatus("Could not check that referral code. Try again.", false);
+          });
+      }
+
+      if (onboardBanner && /(?:\?|&)onboarding=complete(?:&|$)/.test(location.search)) {
+        onboardBanner.hidden = false;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        validate(input.value, true);
+      });
+
+      var params = new URLSearchParams(location.search);
+      var fromUrl = params.get("ref") || "";
+      var initial = fromUrl || readStored();
+      if (initial) {
+        input.value = initial;
+        validate(initial, Boolean(fromUrl));
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -4,6 +4,21 @@
   "functions": {
     "api/onboarding.js": {
       "maxDuration": 30
+    },
+    "api/stripe-webhook.js": {
+      "maxDuration": 30
+    },
+    "api/referral-payouts.js": {
+      "maxDuration": 60
+    },
+    "api/referral-onboard.js": {
+      "maxDuration": 30
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/referral-payouts",
+      "schedule": "0 1 * * *"
+    }
+  ]
 }
